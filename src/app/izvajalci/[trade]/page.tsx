@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CompanyCard } from "@/components/directory/company-card";
+import { ListingRemovalNote } from "@/components/directory/listing-removal-note";
 import { JsonLd } from "@/components/json-ld";
 import { PageShell } from "@/components/site-shell";
 import { CtaBand, SectionHeading } from "@/components/site-primitives";
 import { HeroHighlight, SubpageHero } from "@/components/subpage-hero";
-import { getCompaniesForTrade, getTrade, groupByCity, siteUrl, trades } from "@/lib/directory";
+import { companyJsonLd, getCompaniesForTrade, getTrade, groupByCity, trades } from "@/lib/directory";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -24,13 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!trade) return {};
 
   const singular = trade.singular.charAt(0).toUpperCase() + trade.singular.slice(1);
-  const title = `${singular} — preverjeni izvajalci po Sloveniji`;
-  const description = `Iščete ${trade.searchPhrase}? Preverjeni izvajalci po Sloveniji, ki hitro odgovorijo na povpraševanje. ${trade.intro}`;
+  const title = `${singular} — izvajalci po Sloveniji`;
+  const description = `Iščete ${trade.searchPhrase}? Seznam izvajalcev po Sloveniji s kontaktnimi podatki. ${trade.intro}`;
   return createMetadata({
     title,
     description,
     path: `/izvajalci/${trade.slug}`,
-    keywords: [trade.plural.toLowerCase(), `${trade.singular} Slovenija`, `preverjeni ${trade.plural.toLowerCase()}`],
+    keywords: [trade.plural.toLowerCase(), `${trade.singular} Slovenija`, `${trade.singular} v bližini`],
   });
 }
 
@@ -49,13 +50,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
     itemListElement: companies.map((company, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "LocalBusiness",
-        name: company.name,
-        telephone: company.phone,
-        address: { "@type": "PostalAddress", addressLocality: company.city, addressCountry: "SI" },
-        url: `${siteUrl}/obrazec/${company.id}`,
-      },
+      item: companyJsonLd(company),
     })),
   };
 
@@ -69,7 +64,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
             <HeroHighlight>{trade.plural}</HeroHighlight> po Sloveniji
           </>
         }
-        text={`${trade.intro} Vsi izvajalci na seznamu hitro odgovorijo na povpraševanje — pošljete ga v minuti.`}
+        text={`${trade.intro} Izberite kraj, poglejte izvajalce in pošljite povpraševanje v minuti.`}
       >
         {cityGroups.length > 0 ? (
           <div className="mt-7 flex flex-wrap justify-center gap-2">
@@ -100,6 +95,8 @@ export default async function TradePage({ params }: { params: Promise<Params> })
               text={`Prvi ${trade.singular} bo dodan kmalu. Ste izvajalec? Pridružite se sistemu Obrtio in stranke vas bodo našle tukaj.`}
             />
           )}
+          <ListingRemovalNote />
+
           <div className="mt-12 text-center">
             <Link href="/izvajalci" className="text-[14.5px] font-bold text-[#6A5AE0] no-underline hover:underline">
               ← Vse panoge v imeniku

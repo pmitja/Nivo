@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CompanyCard } from "@/components/directory/company-card";
+import { ListingRemovalNote } from "@/components/directory/listing-removal-note";
 import { JsonLd } from "@/components/json-ld";
 import { PageShell } from "@/components/site-shell";
 import { CtaBand } from "@/components/site-primitives";
 import { HeroHighlight, SubpageHero } from "@/components/subpage-hero";
-import { getCompaniesForTrade, getDirectoryCompanies, getTrade, groupByCity, siteUrl } from "@/lib/directory";
+import { companyJsonLd, getCompaniesForTrade, getDirectoryCompanies, getTrade, groupByCity } from "@/lib/directory";
 import { breadcrumbJsonLd, createMetadata, noIndexMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
   const singular = trade.singular.charAt(0).toUpperCase() + trade.singular.slice(1);
   const title = `${singular} ${cityName} in okolica`;
-  const description = `Iščete ${trade.searchPhrase} v kraju ${cityName} in okolici? Preverjeni lokalni izvajalci, ki hitro odgovorijo na povpraševanje. ${trade.intro}`;
+  const description = `Iščete ${trade.searchPhrase} v kraju ${cityName} in okolici? Seznam lokalnih izvajalcev s kontaktnimi podatki. ${trade.intro}`;
 
   const pageMetadata = createMetadata({
     title,
@@ -72,13 +73,7 @@ export default async function TradeCityPage({ params }: { params: Promise<Params
     itemListElement: companies.map((company, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "LocalBusiness",
-        name: company.name,
-        telephone: company.phone,
-        address: { "@type": "PostalAddress", addressLocality: company.city, addressCountry: "SI" },
-        url: `${siteUrl}/obrazec/${company.id}`,
-      },
+      item: companyJsonLd(company),
     })),
   };
 
@@ -92,7 +87,7 @@ export default async function TradeCityPage({ params }: { params: Promise<Params
             {trade.plural} — <HeroHighlight>{cityName} in okolica</HeroHighlight>
           </>
         }
-        text={`${trade.intro} Izberite izvajalca in mu pošljite povpraševanje — odgovor dobite hitro, saj vsi uporabljajo SMS obvestila Obrtio.`}
+        text={`${trade.intro} Izberite izvajalca in mu pošljite povpraševanje neposredno — brez posrednikov in brez čakanja.`}
       />
 
       <section className="bg-white px-5 pb-24 pt-4 md:px-8">
@@ -121,6 +116,8 @@ export default async function TradeCityPage({ params }: { params: Promise<Params
               </div>
             </div>
           ) : null}
+
+          <ListingRemovalNote />
 
           <div className="mt-12 text-center">
             <Link href={`/izvajalci/${trade.slug}`} className="text-[14.5px] font-bold text-[#6A5AE0] no-underline hover:underline">

@@ -11,7 +11,7 @@ import { getDirectoryCompanies, groupByCity, trades } from "@/lib/directory";
 import { breadcrumbJsonLd, createMetadata, SITE_URL } from "@/lib/seo";
 
 export const revalidate = 3600;
-export const metadata: Metadata = createMetadata({ title: "Preverjeni izvajalci po Sloveniji", description: "Poiščite električarja, vodovodarja, krovca ali drugega lokalnega izvajalca in mu pošljite povpraševanje.", path: "/izvajalci", languages: { en: "/en/contractors", "sl-SI": "/izvajalci", "x-default": "/izvajalci" }, keywords: ["izvajalci Slovenija", "lokalni izvajalci", "preverjeni obrtniki"] });
+export const metadata: Metadata = createMetadata({ title: "Imenik izvajalcev po Sloveniji", description: "Poiščite električarja, vodovodarja, krovca ali drugega lokalnega izvajalca in mu pošljite povpraševanje.", path: "/izvajalci", languages: { en: "/en/contractors", "sl-SI": "/izvajalci", "x-default": "/izvajalci" }, keywords: ["izvajalci Slovenija", "lokalni izvajalci", "imenik obrtnikov"] });
 
 export default async function DirectoryIndexPage() {
   const all = await getDirectoryCompanies();

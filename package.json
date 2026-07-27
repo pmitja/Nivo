@@ -8,6 +8,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "seven:check": "tsx --env-file=.env.local scripts/seven-check.mts",
+    "directory:import": "tsx --env-file=.env.local scripts/directory-import.mts",
+    "directory:osm": "node scripts/directory-osm.mjs",
     "start": "next start",
     "lint": "eslint"
   },
@@ -45,6 +47,7 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "osm-pbf-parser": "^2.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

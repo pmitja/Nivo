@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import { getDirectoryCompanies, siteUrl, trades } from "@/lib/directory";
+import {
+  companyProfilePath,
+  getDirectoryCompanies,
+  siteUrl,
+  trades,
+} from "@/lib/directory";
 
 export const revalidate = 3600;
 
@@ -37,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       cityPages.push({ url: `${siteUrl}${path}`, changeFrequency: "weekly", priority: 0.8 });
     }
   }
+  const companyPages: MetadataRoute.Sitemap = all.map((company) => ({
+    url: `${siteUrl}${companyProfilePath(company)}`,
+    lastModified: company.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
-  return [...staticPages, ...tradePages, ...cityPages];
+  return [...staticPages, ...tradePages, ...cityPages, ...companyPages];
 }

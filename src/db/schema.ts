@@ -8,6 +8,7 @@ import {
   pgTable,
   text,
   timestamp,
+  unique,
   uuid,
 } from "drizzle-orm/pg-core";
 
@@ -510,6 +511,76 @@ export const outreachMessages = pgTable(
   ],
 );
 
+export const directoryListingStatusEnum = pgEnum("directory_listing_status", [
+  "draft",
+  "published",
+  "removed",
+]);
+
+export const directoryListingSourceEnum = pgEnum("directory_listing_source", [
+  "ajpes",
+  "google",
+  "manual",
+  "import",
+]);
+
+// Izvajalci, ki še niso naše stranke, a so v javnem imeniku na /izvajalci.
+// Namenoma ločeno od companies: to niso najemniki sistema, nimajo dashboarda,
+// SMS-ov, plačil ne uporabnikov. Če bi jih dali v companies, bi popačili
+// vse števce, multi-tenant poizvedbe in admin poglede.
+export const directoryListings = pgTable(
+  "directory_listings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    name: text("name").notNull(),
+    tradeSlug: text("trade_slug").notNull(),
+    city: text("city").notNull(),
+    citySlug: text("city_slug").notNull(),
+    country: text("country").default("SI").notNull(),
+    address: text("address"),
+    email: text("email"),
+    phone: text("phone"),
+    domain: text("domain"),
+    // Matična številka iz PRS — edini stabilen ključ za ponoven uvoz.
+    registrationNumber: text("registration_number"),
+    status: directoryListingStatusEnum("status").default("published").notNull(),
+    source: directoryListingSourceEnum("source").default("import").notNull(),
+    // Kolikokrat je obiskovalec kliknil za neposreden stik. Klik še ne pomeni,
+    // da je uporabnik e-pošto tudi poslal ali da je bil klic sprejet.
+    contactClicks: integer("contact_clicks").default(0).notNull(),
+    lastContactAt: timestamp("last_contact_at", { withTimezone: true }),
+    // Zahteva za odstranitev iz imenika (GDPR ugovor). Zapis obdržimo,
+    // da ga naslednji uvoz ne vrne nazaj.
+    removedAt: timestamp("removed_at", { withTimezone: true }),
+    internalNotes: text("internal_notes"),
+    ...timestamps,
+  },
+  (table) => [
+    index("directory_listings_trade_city_idx").on(table.tradeSlug, table.citySlug),
+    index("directory_listings_status_idx").on(table.status),
+    unique("directory_listings_registration_number_key").on(table.registrationNumber),
+  ],
+);
+
+// Vsak klik za neposreden stik pri javnem profilu. Beležimo samo vrsto klika,
+// ne vsebine sporočila ali podatkov obiskovalca.
+export const directoryContactClicks = pgTable(
+  "directory_contact_clicks",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    listingId: uuid("listing_id")
+      .notNull()
+      .references(() => directoryListings.id, { onDelete: "cascade" }),
+    method: text("method").notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    index("directory_contact_clicks_listing_id_idx").on(table.listingId),
+    index("directory_contact_clicks_created_at_idx").on(table.createdAt),
+  ],
+);
+
 export type Company = typeof companies.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type OutreachMessage = typeof outreachMessages.$inferSelect;
+export type DirectoryListing = typeof directoryListings.$inferSelect;

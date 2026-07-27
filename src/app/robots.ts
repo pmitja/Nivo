@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { siteUrl } from "@/lib/directory";
 
-const disallowedPaths = ["/admin", "/dashboard", "/api"];
+// /izvajalci/kontakt je sledena preusmeritev na mailto — če jo iskalniki
+// obiskujejo, se števec povpraševanj napolni s klici robotov.
+const disallowedPaths = ["/admin", "/dashboard", "/api", "/izvajalci/kontakt"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

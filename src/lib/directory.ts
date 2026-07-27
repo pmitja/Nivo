@@ -2,7 +2,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { cache } from "react";
 
 import { db } from "@/db";
-import { companies, type Company } from "@/db/schema";
+import { companies, directoryListings, type Company } from "@/db/schema";
 import { englishTradeSlugs } from "@/lib/trade-slugs";
 
 export type Trade = {
@@ -152,22 +152,30 @@ export function matchTrade(industry: string | null): Trade | undefined {
 }
 
 export type DirectoryCompany = {
+  /**
+   * `client` je naročnik Obrtio — povpraševanje gre skozi naš obrazec in sproži SMS.
+   * `listing` je izvajalec iz javnega imenika, ki še ni naša stranka — povpraševanje
+   * gre po e-pošti neposredno njemu, mi ga samo preštejemo.
+   */
+  kind: "client" | "listing";
   id: string;
   name: string;
   city: string;
   citySlug: string;
   country: string;
   industry: string;
-  phone: string;
-  email: string;
+  phone: string | null;
+  email: string | null;
   domain: string | null;
+  address: string | null;
   logoUrl: string | null;
+  updatedAt: Date;
   trade: Trade;
 };
 
 const VISIBLE_STATUSES: Company["status"][] = ["active"];
 
-export const getDirectoryCompanies = cache(async (country = "SI"): Promise<DirectoryCompany[]> => {
+const getClientCompanies = cache(async (country = "SI"): Promise<DirectoryCompany[]> => {
   const rows = await db
     .select({
       id: companies.id,
@@ -178,7 +186,9 @@ export const getDirectoryCompanies = cache(async (country = "SI"): Promise<Direc
       phone: companies.phone,
       email: companies.email,
       domain: companies.domain,
+      address: companies.address,
       logoUrl: companies.logoUrl,
+      updatedAt: companies.updatedAt,
     })
     .from(companies)
     .where(and(inArray(companies.status, VISIBLE_STATUSES), eq(companies.country, country.toUpperCase())))
@@ -189,6 +199,7 @@ export const getDirectoryCompanies = cache(async (country = "SI"): Promise<Direc
     if (!trade || !row.city?.trim()) return [];
     return [
       {
+        kind: "client" as const,
         id: row.id,
         name: row.name,
         city: row.city.trim(),
@@ -198,11 +209,81 @@ export const getDirectoryCompanies = cache(async (country = "SI"): Promise<Direc
         phone: row.phone,
         email: row.email,
         domain: row.domain?.trim() || null,
+        address: row.address?.trim() || null,
         logoUrl: row.logoUrl,
+        updatedAt: row.updatedAt,
         trade,
       },
     ];
   });
+});
+
+const getPublishedListings = cache(async (country = "SI"): Promise<DirectoryCompany[]> => {
+  const rows = await db
+    .select({
+      id: directoryListings.id,
+      name: directoryListings.name,
+      tradeSlug: directoryListings.tradeSlug,
+      city: directoryListings.city,
+      citySlug: directoryListings.citySlug,
+      country: directoryListings.country,
+      email: directoryListings.email,
+      phone: directoryListings.phone,
+      domain: directoryListings.domain,
+      address: directoryListings.address,
+      updatedAt: directoryListings.updatedAt,
+    })
+    .from(directoryListings)
+    .where(
+      and(
+        eq(directoryListings.status, "published"),
+        eq(directoryListings.country, country.toUpperCase()),
+      ),
+    )
+    .orderBy(directoryListings.name);
+
+  return rows.flatMap((row) => {
+    const trade = getTrade(row.tradeSlug);
+    const email = row.email?.trim() || null;
+    const phone = row.phone?.trim() || null;
+    // Javni profil mora imeti vsaj en uporaben neposredni kontakt. Izvajalci
+    // brez spletne strani pogosto nimajo e-pošte, imajo pa javno telefonsko
+    // številko — prav teh zapisov iz imenika ne smemo izločiti.
+    if (!trade || (!email && !phone)) return [];
+    return [
+      {
+        kind: "listing" as const,
+        id: row.id,
+        name: row.name,
+        city: row.city.trim(),
+        citySlug: row.citySlug,
+        country: row.country,
+        industry: trade.singular,
+        phone,
+        email,
+        domain: row.domain?.trim() || null,
+        address: row.address?.trim() || null,
+        logoUrl: null,
+        updatedAt: row.updatedAt,
+        trade,
+      },
+    ];
+  });
+});
+
+export const getDirectoryCompanies = cache(async (country = "SI"): Promise<DirectoryCompany[]> => {
+  const [clients, listings] = await Promise.all([
+    getClientCompanies(country),
+    getPublishedListings(country).catch(() => [] as DirectoryCompany[]),
+  ]);
+
+  // Naročniki so vedno pred imenikom: pri njih povpraševanje pade v sistem
+  // in sproži SMS, zato je zanje tudi odziv hitrejši.
+  return [...clients, ...listings].sort(
+    (a, b) =>
+      Number(b.kind === "client") - Number(a.kind === "client") ||
+      a.name.localeCompare(b.name, "sl"),
+  );
 });
 
 export async function getCompaniesForTrade(tradeSlug: string, country = "SI"): Promise<DirectoryCompany[]> {
@@ -239,8 +320,97 @@ export function companyWebsiteUrl(company: DirectoryCompany): string | null {
   return company.domain.startsWith("http") ? company.domain : `https://${company.domain}`;
 }
 
+function slugifyCompanyName(name: string): string {
+  return slugifyCity(name) || "izvajalec";
+}
+
+/**
+ * Berljiv del imena + kratek del UUID-ja zagotavljata stabilen in enoličen
+ * profilni URL tudi, ko imata dve podjetji enako ime.
+ */
+export function getCompanyProfileSlug(company: DirectoryCompany): string {
+  return `${slugifyCompanyName(company.name)}-${company.id.replaceAll("-", "").slice(0, 8)}`;
+}
+
+export function companyProfilePath(company: DirectoryCompany): string {
+  return `/izvajalci/${company.trade.slug}/${company.citySlug}/${getCompanyProfileSlug(company)}`;
+}
+
+export async function getDirectoryCompanyProfile(
+  tradeSlug: string,
+  citySlug: string,
+  companySlug: string,
+): Promise<DirectoryCompany | undefined> {
+  const companies = await getCompaniesForTrade(tradeSlug);
+  return companies.find(
+    (company) =>
+      company.citySlug === citySlug &&
+      getCompanyProfileSlug(company) === companySlug,
+  );
+}
+
+/**
+ * LocalBusiness zapis za ItemList na straneh imenika. Telefona in spletne
+ * strani pri zapisih iz imenika pogosto ni — praznih polj ne pošiljamo,
+ * ker Google zavrne strukturirane podatke z null vrednostmi.
+ */
+export function companyJsonLd(company: DirectoryCompany) {
+  const website = companyWebsiteUrl(company);
+  return {
+    "@type": "LocalBusiness",
+    name: company.name,
+    ...(company.phone ? { telephone: company.phone } : {}),
+    address: {
+      "@type": "PostalAddress",
+      ...(company.address ? { streetAddress: company.address } : {}),
+      addressLocality: company.city,
+      addressCountry: company.country,
+    },
+    url: `${siteUrl}${companyProfilePath(company)}`,
+    ...(website ? { sameAs: website } : {}),
+  };
+}
+
 export function companyContactUrl(company: DirectoryCompany): string {
-  return `/obrazec/${company.id}`;
+  // Naročnik dobi naš obrazec (povpraševanje pade v sistem in sproži SMS).
+  // Javni profil dobi sledeno preusmeritev na mailto oziroma tel — tako
+  // preštejemo kontaktne namere, e-pošta pa ni v HTML za spam bote.
+  if (company.kind === "client") return `/obrazec/${company.id}`;
+  return `/izvajalci/kontakt/${company.id}?method=${company.email ? "email" : "phone"}`;
+}
+
+export function companyPhoneUrl(company: DirectoryCompany): string | null {
+  if (!company.phone) return null;
+  if (company.kind === "listing") return `/izvajalci/kontakt/${company.id}?method=phone`;
+  return `tel:${company.phone.replace(/\s+/g, "")}`;
+}
+
+/**
+ * Zadeva je namenoma vedno enaka in vsebuje ime znamke: izvajalec v svojem
+ * poštnem predalu takoj vidi, da je povpraševanje prišlo prek Obrtia.
+ */
+export const DIRECTORY_INQUIRY_SUBJECT = "Obrtio | Povpraševanje";
+
+const INQUIRY_BODY = [
+  "Pozdravljeni,",
+  "",
+  "vaše podjetje sem našel v imeniku izvajalcev Obrtio (obrtio.si).",
+  "",
+  "Kaj potrebujem:",
+  "Lokacija:",
+  "Želen termin:",
+  "",
+  "Prosim za ponudbo.",
+  "",
+  "Lep pozdrav,",
+].join("\n");
+
+export function inquiryMailtoUrl(email: string): string {
+  const params = new URLSearchParams({ subject: DIRECTORY_INQUIRY_SUBJECT, body: INQUIRY_BODY });
+  // Naslova ne kodiramo: "@" je v mailto veljaven znak, nekateri poštni
+  // odjemalci pa %40 obravnavajo napačno. Presledke iz URLSearchParams
+  // ("+") moramo popraviti, ker jih mailto ne razume.
+  return `mailto:${email}?${params.toString().replace(/\+/g, "%20")}`;
 }
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://www.obrtio.si";
