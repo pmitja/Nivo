@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { LEGAL_NAME } from "@/lib/seo";
 
 const links = [
-  ["Services", "/services"],
-  ["How it works", "/how-it-works"],
-  ["Pricing", "/pricing"],
-  ["Contractors", "/contractors"],
-  ["Contact", "/contact"],
+  ["Services", "/en/services"],
+  ["How it works", "/en/how-it-works"],
+  ["Pricing", "/en/pricing"],
+  ["Contractors", "/en/contractors"],
+  ["Contact", "/en/contact"],
 ] as const;
 
 export function EnglishSiteShell({ children }: { children: React.ReactNode }) {
@@ -18,7 +18,7 @@ export function EnglishSiteShell({ children }: { children: React.ReactNode }) {
     <div lang="en" className="marketing-page w-full overflow-x-clip bg-white">
       <header className="sticky top-0 z-50 border-b border-[#ECEAF3] bg-white/90 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-5 py-4 md:px-8">
-          <Link href="/" aria-label="Obrtio home">
+          <Link href="/en" aria-label="Obrtio home">
             <Logo className="h-8 w-[128px]" />
           </Link>
           <div className="hidden items-center gap-7 lg:flex">
@@ -31,7 +31,7 @@ export function EnglishSiteShell({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher locale="en" />
             <Link href="/prijava" className="hidden text-sm font-semibold text-[#16151D] xl:inline">Log in</Link>
-            <Button asChild size="sm" className="hidden md:inline-flex"><Link href="/contact">Book a free call</Link></Button>
+            <Button asChild size="sm" className="hidden md:inline-flex"><Link href="/en/contact">Book a free call</Link></Button>
           </div>
         </nav>
       </header>

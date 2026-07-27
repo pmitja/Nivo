@@ -2,14 +2,13 @@ import { HomePage } from "@/components/home-page";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Websites and lead management for contractors",
-  description: "A professional website and customer system with instant inquiry alerts, Google reviews, campaigns and ongoing support.",
+  title: "Spletne strani in več povpraševanj za obrtnike",
+  description: "Profesionalna spletna stran, povpraševanja, SMS obvestila, Google ocene in kampanje za slovenske obrtnike.",
   path: "/",
-  locale: "en_US",
-  languages: { en: "/", "sl-SI": "/sl", "x-default": "/" },
-  keywords: ["contractor website", "lead management for contractors", "home service marketing"],
+  languages: { en: "/en", "sl-SI": "/", "x-default": "/" },
+  keywords: ["spletna stran za obrtnike", "povpraševanja", "SMS obvestila", "Google ocene"],
 });
 
-export default function Page() {
-  return <HomePage locale="en" />;
+export default function SlovenianHomePage() {
+  return <HomePage />;
 }

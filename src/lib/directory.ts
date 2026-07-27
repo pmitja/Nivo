@@ -3,6 +3,7 @@ import { cache } from "react";
 
 import { db } from "@/db";
 import { companies, type Company } from "@/db/schema";
+import { englishTradeSlugs } from "@/lib/trade-slugs";
 
 export type Trade = {
   slug: string;
@@ -119,20 +120,6 @@ export const trades: Trade[] = [
 export function getTrade(slug: string): Trade | undefined {
   return trades.find((trade) => trade.slug === slug);
 }
-
-const englishTradeSlugs: Record<string, string> = {
-  elektricar: "electrician",
-  vodovodar: "plumber",
-  krovec: "roofer",
-  fasader: "exterior-contractor",
-  "monter-klim": "hvac",
-  "toplotne-crpalke": "heat-pump-installer",
-  "soncne-elektrarne": "solar-installer",
-  "gradbeno-podjetje": "general-contractor",
-  keramicar: "tile-installer",
-  mizar: "carpenter",
-  slikopleskar: "painter",
-};
 
 export function getEnglishTradeSlug(trade: Trade) {
   return englishTradeSlugs[trade.slug] ?? trade.slug;

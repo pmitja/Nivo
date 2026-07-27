@@ -12,11 +12,11 @@ export { Logo } from "@/components/logo";
 export { Eyebrow, SectionHeading, CtaBand } from "@/components/site-primitives";
 
 const englishNavLinks = [
-  { label: "Services", href: "/services", key: "storitve" },
-  { label: "How it works", href: "/how-it-works", key: "kako" },
-  { label: "Pricing", href: "/pricing", key: "cenik" },
-  { label: "Contractors", href: "/contractors", key: "izvajalci" },
-  { label: "Contact", href: "/contact", key: "kontakt" },
+  { label: "Services", href: "/en/services", key: "storitve" },
+  { label: "How it works", href: "/en/how-it-works", key: "kako" },
+  { label: "Pricing", href: "/en/pricing", key: "cenik" },
+  { label: "Contractors", href: "/en/contractors", key: "izvajalci" },
+  { label: "Contact", href: "/en/contact", key: "kontakt" },
 ];
 
 export function SiteNav({ active, locale = "sl" }: { active?: string; locale?: "sl" | "en" }) {
@@ -24,7 +24,7 @@ export function SiteNav({ active, locale = "sl" }: { active?: string; locale?: "
   return (
     <header className="relative sticky top-0 z-50 border-b border-[#ECEAF3] bg-white/80 backdrop-blur-[10px] backdrop-saturate-150">
       <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 py-4 md:px-8">
-        <Link href={locale === "en" ? "/" : "/sl"} aria-label={locale === "en" ? "Obrtio home" : "Obrtio domov"}>
+        <Link href={locale === "en" ? "/en" : "/"} aria-label={locale === "en" ? "Obrtio home" : "Obrtio domov"}>
           <Logo className="h-8 w-[128px]" />
         </Link>
         <div className="hidden items-center gap-[30px] md:flex">
@@ -42,12 +42,12 @@ export function SiteNav({ active, locale = "sl" }: { active?: string; locale?: "
           ))}
         </div>
         <div className="flex items-center gap-3.5">
-          <LanguageSwitcher locale={locale} englishHref="/" slovenianHref="/sl" />
+          <LanguageSwitcher locale={locale} />
           <Link href="/prijava" className="hidden text-[14.5px] font-semibold text-[#16151D] no-underline sm:inline md:inline">
             {locale === "en" ? "Log in" : "Prijava"}
           </Link>
           <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href={locale === "en" ? "/contact" : "/kontakt"}>{locale === "en" ? "Book a free call" : "Brezplačen posvet"}</Link>
+            <Link href={locale === "en" ? "/en/contact" : "/kontakt"}>{locale === "en" ? "Book a free call" : "Brezplačen posvet"}</Link>
           </Button>
           <MobileNav active={active} dashboardHref={null} locale={locale} />
         </div>

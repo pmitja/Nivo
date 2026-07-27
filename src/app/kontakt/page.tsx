@@ -6,7 +6,7 @@ import { MarketingHeading } from "@/components/premium-marketing";
 import { PageShell } from "@/components/site-shell";
 import { breadcrumbJsonLd, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({ title: "Kontakt in brezplačen posvet", description: "Rezervirajte brezplačen 20-minutni posvet za boljšo spletno stran, več povpraševanj in Google ocen.", path: "/kontakt", keywords: ["brezplačen posvet", "Obrtio kontakt", "spletna stran za obrtnike"] });
+export const metadata = createMetadata({ title: "Kontakt in brezplačen posvet", description: "Rezervirajte brezplačen 20-minutni posvet za boljšo spletno stran, več povpraševanj in Google ocen.", path: "/kontakt", languages: { en: "/en/contact", "sl-SI": "/kontakt", "x-default": "/kontakt" }, keywords: ["brezplačen posvet", "Obrtio kontakt", "spletna stran za obrtnike"] });
 
 export default function ContactPage() {
   return <PageShell active="kontakt">

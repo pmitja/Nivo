@@ -25,7 +25,7 @@ export function SiteFooter({ locale = "sl" }: { locale?: "sl" | "en" }) {
     <footer className="bg-[#0F0E15] px-5 py-16 pb-8 text-white md:px-8">
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Link href={english ? "/" : "/sl"} aria-label={english ? "Obrtio home" : "Obrtio domov"}>
+          <Link href={english ? "/en" : "/"} aria-label={english ? "Obrtio home" : "Obrtio domov"}>
             <Logo className="h-8 w-[128px]" dark />
           </Link>
           <p className="mt-4 max-w-[280px] text-[14.5px] leading-[1.6] text-[#9D9AAB]">
@@ -34,17 +34,17 @@ export function SiteFooter({ locale = "sl" }: { locale?: "sl" | "en" }) {
         </div>
         <FooterColumn
           title={english ? "Services" : "Storitve"}
-          links={english ? [["Contractor websites", "/services"], ["SMS alerts", "/services"], ["Google reviews", "/services"], ["All services", "/services"]] : [["Spletna stran za obrtnike", "/spletna-stran-za-obrtnike"], ["SMS sistem", "/storitve"], ["Google ocene", "/storitve"], ["Vse storitve", "/storitve"]]}
+          links={english ? [["Contractor websites", "/en/services"], ["SMS alerts", "/en/services"], ["Google reviews", "/en/services"], ["All services", "/en/services"]] : [["Spletna stran za obrtnike", "/spletna-stran-za-obrtnike"], ["SMS sistem", "/storitve"], ["Google ocene", "/storitve"], ["Vse storitve", "/storitve"]]}
         />
         <FooterColumn
           title={english ? "Company" : "Podjetje"}
-          links={english ? [["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Contractors", "/contractors"], ["Contact", "/contact"]] : [["Kako deluje", "/kako-deluje"], ["Cenik", "/cenik"], ["Imenik izvajalcev", "/izvajalci"], ["Kontakt", "/kontakt"]]}
+          links={english ? [["How it works", "/en/how-it-works"], ["Pricing", "/en/pricing"], ["Contractors", "/en/contractors"], ["Contact", "/en/contact"]] : [["Kako deluje", "/kako-deluje"], ["Cenik", "/cenik"], ["Imenik izvajalcev", "/izvajalci"], ["Kontakt", "/kontakt"]]}
         />
         <div>
           <div className="mb-3.5 text-[13px] font-bold text-white">{english ? "Get started today" : "Začnite danes"}</div>
           <p className="mb-3.5 text-sm leading-[1.55] text-[#9D9AAB]">{english ? "Book a free 20-minute consultation." : "Rezervirajte 20-minutni brezplačen posvet."}</p>
           <Button asChild size="sm">
-            <Link href={english ? "/contact" : "/kontakt"}>{english ? "Book a free call" : "Brezplačen posvet"}</Link>
+            <Link href={english ? "/en/contact" : "/kontakt"}>{english ? "Book a free call" : "Brezplačen posvet"}</Link>
           </Button>
         </div>
       </div>

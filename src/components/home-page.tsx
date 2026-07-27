@@ -140,8 +140,8 @@ const englishCopy: Record<string, string> = {
 };
 
 const englishRoutes: Record<string, string> = {
-  "/kontakt": "/contact",
-  "/kako-deluje": "/how-it-works",
+  "/kontakt": "/en/contact",
+  "/kako-deluje": "/en/how-it-works",
   "#kako-deluje": "#how-it-works",
   "kako-deluje": "how-it-works",
 };

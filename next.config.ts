@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/en", destination: "/", permanent: true }];
+    return [
+      { source: "/sl", destination: "/", permanent: true },
+      { source: "/services", destination: "/en/services", permanent: true },
+      { source: "/how-it-works", destination: "/en/how-it-works", permanent: true },
+      { source: "/pricing", destination: "/en/pricing", permanent: true },
+      { source: "/contact", destination: "/en/contact", permanent: true },
+      { source: "/contractors", destination: "/en/contractors", permanent: true },
+      { source: "/contractors/:trade", destination: "/en/contractors/:trade", permanent: true },
+    ];
   },
   experimental: {
     serverActions: {

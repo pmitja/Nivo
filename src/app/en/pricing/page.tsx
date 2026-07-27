@@ -7,7 +7,7 @@ import { PricingSwitcher } from "@/components/pricing-switcher";
 import { CtaBand, PageShell } from "@/components/site-shell";
 import { createMetadata } from "@/lib/seo";
 
-export const metadata = createMetadata({ title: "Pricing — contractor growth system from $199", description: "Website, lead management, SMS alerts, Google reviews, campaigns, hosting and support for $199 per month or $1,900 per year.", path: "/pricing", locale: "en_US", languages: { en: "/pricing", "sl-SI": "/cenik", "x-default": "/pricing" } });
+export const metadata = createMetadata({ title: "Pricing — contractor growth system from $199", description: "Website, lead management, SMS alerts, Google reviews, campaigns, hosting and support for $199 per month or $1,900 per year.", path: "/en/pricing", locale: "en_US", languages: { en: "/en/pricing", "sl-SI": "/cenik", "x-default": "/cenik" } });
 
 const addons = [{ title: "AI Assistant", price: "Coming soon", unit: "", features: ["Message summaries", "Quote drafts", "Always with your approval"] }, { title: "Google Business Profile", price: "$500", unit: "one-time", features: ["Profile setup", "Category optimization", "Stronger local presence"] }, { title: "SEO", price: "$500", unit: "one-time", features: ["Local SEO", "Technical improvements", "Key content"] }, { title: "Advertising", price: "Custom quote", unit: "campaigns", features: ["Google Ads", "Meta and TikTok", "Image ads"] }];
 const faqs = [{ q: "Is there a setup fee?", a: "No. Setup is included in your subscription." }, { q: "Can I cancel at any time?", a: "Yes. There is no contract and no cancellation penalty." }, { q: "What is included?", a: "Your website, hosting, maintenance, inquiry management, SMS alerts, review requests, campaigns and support." }];

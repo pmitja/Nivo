@@ -21,11 +21,11 @@ const ContactForm = dynamic(
 );
 
 const englishNavLinks = [
-  { label: "Services", href: "/services", key: "storitve" },
-  { label: "How it works", href: "/how-it-works", key: "kako" },
-  { label: "Pricing", href: "/pricing", key: "cenik" },
-  { label: "Contractors", href: "/contractors", key: "izvajalci" },
-  { label: "Contact", href: "/contact", key: "kontakt" },
+  { label: "Services", href: "/en/services", key: "storitve" },
+  { label: "How it works", href: "/en/how-it-works", key: "kako" },
+  { label: "Pricing", href: "/en/pricing", key: "cenik" },
+  { label: "Contractors", href: "/en/contractors", key: "izvajalci" },
+  { label: "Contact", href: "/en/contact", key: "kontakt" },
 ];
 
 export function MobileNav({ active, dashboardHref, locale = "sl" }: { active?: string; dashboardHref?: string | null; locale?: "sl" | "en" }) {

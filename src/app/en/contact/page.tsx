@@ -8,9 +8,9 @@ import { createMetadata, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from
 export const metadata = createMetadata({
   title: "Contact Obrtio — book a free call",
   description: "Book a free 20-minute call and see how Obrtio can help your home-service business win more work.",
-  path: "/contact",
+  path: "/en/contact",
   locale: "en_US",
-  languages: { en: "/contact", "sl-SI": "/kontakt", "x-default": "/contact" },
+  languages: { en: "/en/contact", "sl-SI": "/kontakt", "x-default": "/kontakt" },
 });
 
 export default function ContactPage() {

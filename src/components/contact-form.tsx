@@ -92,7 +92,7 @@ export function ContactForm({ locale = "sl" }: { locale?: "sl" | "en" }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild size="sm">
-            <Link href={english ? "/how-it-works" : "/kako-deluje"}>{english ? "How it works" : "Kako deluje"} →</Link>
+            <Link href={english ? "/en/how-it-works" : "/kako-deluje"}>{english ? "How it works" : "Kako deluje"} →</Link>
           </Button>
           <Button
             variant="secondary"

@@ -163,7 +163,7 @@ function ActivePlanContent({ cta, locale }: { cta: string; locale: "sl" | "en" }
         ))}
       </div>
       <Button asChild className="mt-8 w-full bg-[#8C7BF0] text-white shadow-[0_18px_36px_rgba(106,90,224,.28)] hover:bg-[#6A5AE0]">
-        <Link href={english ? "/contact" : "/kontakt"}>
+        <Link href={english ? "/en/contact" : "/kontakt"}>
           {cta} <ArrowRight size={17} />
         </Link>
       </Button>

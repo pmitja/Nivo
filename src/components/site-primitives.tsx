@@ -69,7 +69,7 @@ export function CtaBand({
           </h2>
           <p className="mx-auto mt-[18px] max-w-[540px] text-lg leading-[1.55] text-white/85">{text}</p>
           <Button asChild variant={dark ? "default" : "inverse"} size="lg" className="mt-[30px]">
-            <Link href={locale === "en" ? "/contact" : "/kontakt"}>
+            <Link href={locale === "en" ? "/en/contact" : "/kontakt"}>
               {locale === "en" ? "Book a free call" : "Rezerviraj brezplačen posvet"} <ArrowRight size={17} />
             </Link>
           </Button>

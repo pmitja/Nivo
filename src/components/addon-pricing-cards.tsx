@@ -82,7 +82,7 @@ export function AddonPricingCards({
                   </div>
                 ) : (
                   <Link
-                    href={english ? "/contact" : "/kontakt"}
+                    href={english ? "/en/contact" : "/kontakt"}
                     className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#16151D] px-5 py-3 text-[14px] font-bold text-white no-underline transition-colors duration-200 hover:bg-[#4B3BC9] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6A5AE0]/20"
                   >
                     {english ? "Choose" : "Izberi"} <ArrowRight size={15} />

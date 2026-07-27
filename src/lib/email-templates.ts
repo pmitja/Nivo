@@ -203,10 +203,10 @@ export function contactInquiryConfirmationEmail(inquiry: ContactInquiry, locale:
 <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">We received your request and will contact you <strong style="color:${INK};">within 24 hours</strong>, usually much sooner, at <strong style="color:${INK};">${escapeHtml(inquiry.phone)}</strong>.</p>
 <div style="margin-top:26px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${FAINT};">What happens next</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;">${steps}</table>
-${ctaButton(`${SITE_URL}/how-it-works`, "See how Obrtio works")}
+${ctaButton(`${SITE_URL}/en/how-it-works`, "See how Obrtio works")}
 <p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Best regards,<br><strong style="color:${INK};">The Obrtio team</strong></p>`,
     });
-    const text = [`Hi ${firstName},`,"",`We received your request and will contact you within 24 hours at ${inquiry.phone}.`,"","What happens next:","1. We review your request","2. We call you within 24 hours","3. We recommend the next step","",`How Obrtio works: ${SITE_URL}/how-it-works`,"","Best regards,","The Obrtio team"].join("\n");
+    const text = [`Hi ${firstName},`,"",`We received your request and will contact you within 24 hours at ${inquiry.phone}.`,"","What happens next:","1. We review your request","2. We call you within 24 hours","3. We recommend the next step","",`How Obrtio works: ${SITE_URL}/en/how-it-works`,"","Best regards,","The Obrtio team"].join("\n");
     return { subject: "We received your request — we’ll be in touch within 24 hours", html, text };
   }
   const steps = [
