@@ -46,7 +46,8 @@ export const smsTypeEnum = pgEnum("sms_type", [
   "campaign_sms",
   "test_sms",
 ]);
-export const smsStatusEnum = pgEnum("sms_status", ["pending", "sent", "delivered", "failed"]);
+export const smsStatusEnum = pgEnum("sms_status", ["pending", "sent", "delivered", "failed", "blocked"]);
+export const smsOptOutSourceEnum = pgEnum("sms_opt_out_source", ["sms_keyword", "manual", "import"]);
 export const reviewRequestStatusEnum = pgEnum("review_request_status", ["pending", "sent", "failed"]);
 export const campaignTypeEnum = pgEnum("campaign_type", [
   "sms",
@@ -280,6 +281,51 @@ export const companySmsSettings = pgTable("company_sms_settings", {
     .notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+/**
+ * Trajni seznam odjav (interni do-not-call). Namenoma ni vezan na customers:
+ * odjava mora prezivet brisanje kontakta, sicer bi ponoven uvoz iste stevilke
+ * odjavo izbrisal. Stevilka je vedno zapisana v E.164 obliki.
+ */
+export const smsOptOuts = pgTable(
+  "sms_opt_outs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    companyId: uuid("company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+    phone: text("phone").notNull(),
+    keyword: text("keyword"),
+    source: smsOptOutSourceEnum("source").default("sms_keyword").notNull(),
+    optedOutAt: timestamp("opted_out_at", { withTimezone: true }).defaultNow().notNull(),
+    /** Nastavljen samo, ko se stranka sama znova prijavi (START). */
+    optedInAt: timestamp("opted_in_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    unique("sms_opt_outs_company_phone_key").on(table.companyId, table.phone),
+    index("sms_opt_outs_phone_idx").on(table.phone),
+  ],
+);
+
+/** Dnevnik dohodnih sporocil. Dokazilo, kdaj in s cim se je stranka odjavila. */
+export const smsInboundMessages = pgTable(
+  "sms_inbound_messages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    companyId: uuid("company_id").references(() => companies.id, { onDelete: "set null" }),
+    phone: text("phone").notNull(),
+    /** Stevilka oziroma sender ID, na katerega je stranka odgovorila. */
+    system: text("system"),
+    message: text("message").notNull(),
+    /** Prepoznana kljucna beseda: stop, start, help ali null. */
+    intent: text("intent"),
+    providerMessageId: text("provider_message_id"),
+    receivedAt: timestamp("received_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("sms_inbound_messages_phone_idx").on(table.phone),
+    index("sms_inbound_messages_received_at_idx").on(table.receivedAt),
+  ],
+);
 
 export type ContactFormField = {
   name: "name" | "phone" | "email" | "location" | "service" | "message";

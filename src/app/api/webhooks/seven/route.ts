@@ -1,7 +1,7 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { smsMessages } from "@/db/schema";
+import { isValidSevenSignature } from "@/lib/seven-webhook";
 
 /** Statusi seven.io, ki so končni. Vmesne (TRANSMITTED, ACCEPTED, BUFFERED) ignoriramo. */
 const finalStatus = {
@@ -18,45 +18,6 @@ const failureReason: Record<string, string> = {
   REJECTED: "Operater je sporočilo zavrnil.",
   FAILED: "Napaka pri pošiljanju sporočila.",
 };
-
-const MAX_SIGNATURE_AGE_SECONDS = 5 * 60;
-
-/**
- * Seven.io podpiše webhook z računskim signing key-em:
- * HMAC-SHA256(timestamp \n nonce \n metoda \n cilnji URL \n MD5(telo)), izpis v hex.
- * Ker mora URL točno ustrezati registriranemu, preverimo obe možni obliki.
- */
-function targetUrls(request: Request) {
-  const configured = process.env.SEVEN_WEBHOOK_URL;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
-  return [
-    configured,
-    siteUrl ? new URL("/api/webhooks/seven", siteUrl).toString() : undefined,
-    request.url,
-  ].filter((url): url is string => Boolean(url));
-}
-
-function isValidSignature(rawBody: string, request: Request, secret: string) {
-  const signature = request.headers.get("x-signature");
-  const timestamp = request.headers.get("x-timestamp");
-  const nonce = request.headers.get("x-nonce");
-
-  if (!signature || !timestamp || !nonce) return false;
-
-  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
-  if (!Number.isFinite(age) || age > MAX_SIGNATURE_AGE_SECONDS) return false;
-
-  const bodyHash = createHash("md5").update(rawBody).digest("hex");
-  const received = Buffer.from(signature, "hex");
-
-  return targetUrls(request).some((url) => {
-    const stringToSign = [timestamp, nonce, "POST", url, bodyHash].join("\n");
-    const expected = createHmac("sha256", secret).update(stringToSign).digest();
-
-    return expected.length === received.length && timingSafeEqual(expected, received);
-  });
-}
 
 type SevenDlrPayload = {
   webhook_event?: string;
@@ -90,7 +51,15 @@ export async function POST(request: Request) {
   }
 
   const rawBody = await request.text();
-  if (!isValidSignature(rawBody, request, secret)) {
+  const validSignature = isValidSevenSignature({
+    rawBody,
+    request,
+    secret,
+    path: "/api/webhooks/seven",
+    configuredUrl: process.env.SEVEN_WEBHOOK_URL,
+  });
+
+  if (!validSignature) {
     return new Response("Neveljaven podpis.", { status: 403 });
   }
 

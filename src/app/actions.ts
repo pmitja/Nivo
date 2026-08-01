@@ -372,21 +372,21 @@ export async function changePasswordAction(_: unknown, formData: FormData) {
   const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
   if (newPassword.length < 10) {
-    return { message: "Your new password must be at least 10 characters.", ok: false };
+    return { message: "Novo geslo mora imeti vsaj 10 znakov.", ok: false };
   }
 
   if (newPassword !== confirmPassword) {
-    return { message: "The new password and confirmation do not match.", ok: false };
+    return { message: "Novo geslo in potrditev se ne ujemata.", ok: false };
   }
 
   const [dbUser] = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
   if (!dbUser) {
-    return { message: "User not found.", ok: false };
+    return { message: "Uporabnik ni bil najden.", ok: false };
   }
 
   const validCurrentPassword = await compare(currentPassword, dbUser.passwordHash);
   if (!validCurrentPassword) {
-    return { message: "Your current password is incorrect.", ok: false };
+    return { message: "Trenutno geslo ni pravilno.", ok: false };
   }
 
   await db
@@ -406,7 +406,7 @@ export async function changePasswordAction(_: unknown, formData: FormData) {
     metadata: { source: "dashboard_settings" },
   });
 
-  return { message: "Password updated successfully.", ok: true };
+  return { message: "Geslo je bilo uspešno posodobljeno.", ok: true };
 }
 
 export async function updateClientCompanySettingsAction(_: unknown, formData: FormData) {
@@ -437,7 +437,7 @@ export async function updateClientCompanySettingsAction(_: unknown, formData: Fo
   });
 
   revalidatePath("/dashboard/nastavitve");
-  return { message: "Company details saved.", ok: true };
+  return { message: "Podatki podjetja so shranjeni.", ok: true };
 }
 
 export type LeadAvailabilityState = { message: string; ok: boolean };
@@ -472,8 +472,8 @@ export async function updateLeadAvailabilityAction(
   revalidatePath("/dashboard");
   return {
     message: paused
-      ? "Inquiry intake has been paused."
-      : "Inquiry intake is active again.",
+      ? "Sprejemanje povpraševanj je začasno ustavljeno."
+      : "Sprejemanje povpraševanj je ponovno aktivno.",
     ok: true,
   };
 }
@@ -497,7 +497,7 @@ export async function deleteLeadAction(_: DeleteLeadState, formData: FormData): 
   const leadId = String(formData.get("leadId") ?? "");
 
   if (!leadId) {
-    return { ok: false, message: "Inquiry not found." };
+    return { ok: false, message: "Povpraševanje ni bilo najdeno." };
   }
 
   // Client user lahko briše samo povpraševanja svojega podjetja.
@@ -510,7 +510,7 @@ export async function deleteLeadAction(_: DeleteLeadState, formData: FormData): 
     .returning({ id: leads.id, companyId: leads.companyId, name: leads.name });
 
   if (!deleted) {
-    return { ok: false, message: "The inquiry could not be deleted." };
+    return { ok: false, message: "Povpraševanja ni bilo mogoče izbrisati." };
   }
 
   await db.insert(auditLogs).values({
@@ -524,7 +524,7 @@ export async function deleteLeadAction(_: DeleteLeadState, formData: FormData): 
 
   revalidateLeadPaths();
 
-  return { ok: true, message: "Inquiry deleted." };
+  return { ok: true, message: "Povpraševanje je izbrisano." };
 }
 
 export async function updateContactInquiryStatusAction(formData: FormData) {
@@ -786,6 +786,8 @@ export async function sendReviewRequestAction(formData: FormData) {
     return;
   }
 
+  const [company] = await db.select().from(companies).where(eq(companies.id, user.companyId!)).limit(1);
+
   const [request] = await db
     .insert(reviewRequests)
     .values({
@@ -804,14 +806,21 @@ export async function sendReviewRequestAction(formData: FormData) {
       companyId: user.companyId!,
       customerId: customerId || null,
       phone,
-      message: googleReviewSms(reviewUrl),
+      message: googleReviewSms(reviewUrl, company?.name, company?.country),
       type: "google_review_request",
       status: "pending",
     })
     .returning();
 
-  await sendSms(sms.id, phone, sms.message);
-  await db.update(reviewRequests).set({ status: "sent", sentAt: new Date() }).where(eq(reviewRequests.id, request.id));
+  const result = await sendSms(sms.id, phone, sms.message);
+  await db
+    .update(reviewRequests)
+    .set(
+      result.status === "blocked"
+        ? { status: "failed" }
+        : { status: "sent", sentAt: new Date() },
+    )
+    .where(eq(reviewRequests.id, request.id));
 
   revalidatePath("/dashboard/google-ocene");
 }
@@ -829,7 +838,7 @@ export async function sendReviewRequestForLeadAction(
   const [company] = await db.select().from(companies).where(eq(companies.id, user.companyId!)).limit(1);
 
   if (!lead || !company?.googleReviewUrl || lead.status !== "completed") {
-    return { ok: false, message: "The review request cannot be sent right now." };
+    return { ok: false, message: "Prošnje za oceno trenutno ni mogoče poslati." };
   }
 
   const [request] = await db
@@ -853,23 +862,30 @@ export async function sendReviewRequestForLeadAction(
       customerId: lead.customerId || null,
       leadId: lead.id,
       phone: lead.phone,
-      message: googleReviewSms(publicReviewUrl),
+      message: googleReviewSms(publicReviewUrl, company.name, company.country),
       type: "google_review_request",
       status: "pending",
     })
     .returning();
 
   try {
-    await sendSms(sms.id, lead.phone, sms.message);
+    const result = await sendSms(sms.id, lead.phone, sms.message);
+
+    if (result.status === "blocked") {
+      await db.update(reviewRequests).set({ status: "failed" }).where(eq(reviewRequests.id, request.id));
+      revalidatePath("/dashboard/google-ocene");
+      return { ok: false, message: "Stranka se je odjavila od SMS sporočil." };
+    }
+
     await db.update(reviewRequests).set({ status: "sent", sentAt: new Date() }).where(eq(reviewRequests.id, request.id));
     revalidatePath("/dashboard/google-ocene");
     revalidatePath("/dashboard/povprasevanja");
-    return { ok: true, message: "Review request sent." };
+    return { ok: true, message: "Prošnja za oceno je poslana." };
   } catch {
     await db.update(reviewRequests).set({ status: "failed" }).where(eq(reviewRequests.id, request.id));
     revalidatePath("/dashboard/google-ocene");
     revalidatePath("/dashboard/povprasevanja");
-    return { ok: false, message: "Sending failed. Please try again later." };
+    return { ok: false, message: "Pošiljanje ni uspelo. Poskusite znova pozneje." };
   }
 }
 

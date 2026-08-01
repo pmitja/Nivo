@@ -41,9 +41,9 @@ export function SendReviewRequestButton({
         {isPending ? (
           <>
             <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-            Sending...
+            Pošiljanje ...
           </>
-        ) : "Send review request"}
+        ) : "Pošlji prošnjo za oceno"}
       </Button>
     </form>
   );

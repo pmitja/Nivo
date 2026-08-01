@@ -51,33 +51,33 @@ export function LeadAvailabilityForm({
           className="mt-0.5 h-5 w-5"
         />
         <span>
-          <span className="block text-sm font-bold text-[#24262B]">We are not accepting new inquiries right now</span>
+          <span className="block text-sm font-bold text-[#24262B]">Trenutno ne sprejemamo novih povpraševanj</span>
           <span className="mt-1 block text-xs leading-5 text-[#777A83]">
-            Inquiries are still saved, but SMS alerts are paused.
+            Povpraševanja se še vedno shranijo, SMS obvestila pa so začasno ustavljena.
           </span>
         </span>
       </label>
 
       {paused ? (
         <div className="grid gap-2">
-          <Label htmlFor="pause-reason">Reason</Label>
+          <Label htmlFor="pause-reason">Razlog</Label>
           <Select name="pauseReason" defaultValue={pauseReason ?? "vacation"}>
             <SelectTrigger id="pause-reason" className="min-h-11">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="vacation">Vacation or away</SelectItem>
-              <SelectItem value="capacity">We are fully booked</SelectItem>
+              <SelectItem value="vacation">Dopust ali odsotnost</SelectItem>
+              <SelectItem value="capacity">Vsi termini so zasedeni</SelectItem>
             </SelectContent>
           </Select>
           <p className="text-xs leading-5 text-[#777A83]">
-            This reason will be shown in the customer email and on the saved inquiry.
+            Razlog bo prikazan v e-poštnem sporočilu stranki in pri shranjenem povpraševanju.
           </p>
         </div>
       ) : (
         <div className="flex items-start gap-3 rounded-xl bg-[#EEF9F4] p-3.5 text-sm text-[#176B4C]">
           <CalendarOff className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <p className="font-semibold leading-5">You are accepting inquiries normally, including SMS alerts.</p>
+          <p className="font-semibold leading-5">Povpraševanja sprejemate običajno, skupaj s SMS obvestili.</p>
         </div>
       )}
 
@@ -85,9 +85,9 @@ export function LeadAvailabilityForm({
         {pending ? (
           <>
             <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-            Saving...
+            Shranjevanje ...
           </>
-        ) : "Save setting"}
+        ) : "Shrani nastavitev"}
       </Button>
     </form>
   );

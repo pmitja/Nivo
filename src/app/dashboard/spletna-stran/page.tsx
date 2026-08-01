@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { requireClientUser } from "@/lib/auth";
 import { getClientWebsiteRequestsPage } from "@/lib/dashboard-data";
-import { formatDate, priorityLabels, websiteRequestStatusLabels } from "@/lib/labels-en";
+import { formatDate, priorityLabels, websiteRequestStatusLabels } from "@/lib/labels";
 
 export default async function ClientWebsitePage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const user = await requireClientUser();
@@ -17,40 +17,40 @@ export default async function ClientWebsitePage({ searchParams }: { searchParams
   const data = await getClientWebsiteRequestsPage(user.companyId!, Number.isFinite(page) ? page : 1);
 
   return (
-    <DashboardShell user={user} mode="client" title="Website" subtitle="The Obrtio team takes care of your entire website.">
+    <DashboardShell user={user} mode="client" title="Spletna stran" subtitle="Ekipa Obrtio v celoti skrbi za vašo spletno stran.">
       <div className="grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
-        <Panel title="Request a change">
+        <Panel title="Zahtevajte spremembo">
           <p className="mb-4 text-sm leading-6 text-[#666271]">
-            Tell us what you need. Our team handles the copy, images and implementation, then lets you know when the change is live.
+            Povejte nam, kaj potrebujete. Naša ekipa poskrbi za besedilo, slike in izvedbo ter vas obvesti, ko je sprememba objavljena.
           </p>
           <form action={createWebsiteRequestAction} className="grid gap-3">
             <div className="grid gap-2">
-              <Label htmlFor="request-title">Request title</Label>
-              <Input id="request-title" name="title" required placeholder="E.g. replace the homepage image" />
+              <Label htmlFor="request-title">Naslov zahtevka</Label>
+              <Input id="request-title" name="title" required placeholder="Npr. zamenjava slike na prvi strani" />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="request-message">Change details</Label>
-              <Textarea id="request-message" name="message" required className="min-h-32" placeholder="What would you like to change?" />
+              <Label htmlFor="request-message">Podrobnosti spremembe</Label>
+              <Textarea id="request-message" name="message" required className="min-h-32" placeholder="Kaj želite spremeniti?" />
             </div>
             <div className="grid gap-2">
-              <Label>Priority</Label>
+              <Label>Prioriteta</Label>
               <Select name="priority" defaultValue="normal">
                 <SelectTrigger>
-                  <SelectValue placeholder="Select priority" />
+                  <SelectValue placeholder="Izberite prioriteto" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="low">Low</SelectItem>
-                  <SelectItem value="normal">Normal</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
-                  <SelectItem value="urgent">Urgent</SelectItem>
+                  <SelectItem value="low">Nizka</SelectItem>
+                  <SelectItem value="normal">Običajna</SelectItem>
+                  <SelectItem value="high">Visoka</SelectItem>
+                  <SelectItem value="urgent">Nujno</SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            <SubmitButton pendingText="Submitting...">Submit request</SubmitButton>
+            <SubmitButton pendingText="Pošiljanje ...">Pošlji zahtevek</SubmitButton>
           </form>
         </Panel>
 
-        <Panel title="My requests">
+        <Panel title="Moji zahtevki">
           <div className="grid gap-3">
             {data.requests.length ? data.requests.map((request) => (
               <div key={request.id} className="rounded-[14px] border border-[#EEEAF5] p-4">
@@ -80,14 +80,14 @@ export default async function ClientWebsitePage({ searchParams }: { searchParams
                   ) : null}
                   <form action={addWebsiteRequestCommentAction} className="grid gap-2">
                     <input type="hidden" name="requestId" value={request.id} />
-                    <Textarea name="message" required placeholder="Add more information or reply to the Obrtio team." />
-                    <SubmitButton size="sm" variant="secondary" pendingText="Adding...">
-                      Add reply
+                    <Textarea name="message" required placeholder="Dodajte informacije ali odgovorite ekipi Obrtio." />
+                    <SubmitButton size="sm" variant="secondary" pendingText="Dodajanje ...">
+                      Dodaj odgovor
                     </SubmitButton>
                   </form>
                 </div>
               </div>
-            )) : <EmptyState text="Send us a request here whenever you need a change." />}
+            )) : <EmptyState text="Ko potrebujete spremembo, nam tukaj pošljite zahtevek." />}
           </div>
           <PaginationFooter
             page={data.page}

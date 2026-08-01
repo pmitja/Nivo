@@ -14,9 +14,9 @@ export default async function CompletedLeadsPage({ searchParams }: { searchParam
   ]);
 
   return (
-    <DashboardShell user={user} mode="client" title="Completed" subtitle="Completed inquiries and finished jobs.">
-      <Panel title="Completed">
-        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="No completed inquiries." />
+    <DashboardShell user={user} mode="client" title="Zaključeno" subtitle="Zaključena povpraševanja in opravljena dela.">
+      <Panel title="Zaključena povpraševanja">
+        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="Ni zaključenih povpraševanj." />
         <PaginationFooter
           page={data.page}
           pageCount={data.pageCount}

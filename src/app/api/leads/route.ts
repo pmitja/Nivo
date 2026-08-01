@@ -225,7 +225,7 @@ export async function submitLead(
   // ne ustvarimo pa nobenega SMS sporočila.
   if (company.acceptingLeads) {
     const contractorMessage = contractorLeadSms(data.name, data.location, data.service);
-    const customerMessage = customerLeadConfirmationSms(company.name);
+    const customerMessage = customerLeadConfirmationSms(company.name, company.country);
     const [contractorSms, customerSms] = await db
       .insert(smsMessages)
       .values([

@@ -35,28 +35,28 @@ export function CompanySettingsForm({ company }: CompanySettingsFormProps) {
   return (
     <form action={formAction} className="grid gap-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <Field id="settings-contact-name" label="Contact person">
+        <Field id="settings-contact-name" label="Kontaktna oseba">
           <Input id="settings-contact-name" name="contactName" required defaultValue={company.contactName} />
         </Field>
-        <Field id="settings-email" label="Email">
+        <Field id="settings-email" label="E-pošta">
           <Input id="settings-email" name="email" required type="email" defaultValue={company.email} />
         </Field>
-        <Field id="settings-phone" label="Phone">
+        <Field id="settings-phone" label="Telefon">
           <Input id="settings-phone" name="phone" required defaultValue={company.phone} />
         </Field>
-        <Field id="settings-city" label="City">
+        <Field id="settings-city" label="Mesto">
           <Input id="settings-city" name="city" defaultValue={company.city ?? ""} />
         </Field>
-        <Field id="settings-country" label="Country code">
+        <Field id="settings-country" label="Koda države">
           <Input id="settings-country" name="country" maxLength={2} defaultValue={company.country} placeholder="SI" />
         </Field>
-        <Field id="settings-address" label="Address">
+        <Field id="settings-address" label="Naslov">
           <Input id="settings-address" name="address" defaultValue={company.address ?? ""} />
         </Field>
-        <Field id="settings-review-url" label="Google review link">
+        <Field id="settings-review-url" label="Povezava za Google ocene">
           <Input id="settings-review-url" name="googleReviewUrl" defaultValue={company.googleReviewUrl ?? ""} placeholder="https://..." />
         </Field>
-        <Field id="settings-service-areas" label="Service areas">
+        <Field id="settings-service-areas" label="Območja dela">
           <Input id="settings-service-areas" name="serviceAreas" defaultValue={company.serviceAreas.join(", ")} placeholder="Ljubljana, Kranj, Celje" />
         </Field>
       </div>
@@ -69,9 +69,9 @@ export function CompanySettingsForm({ company }: CompanySettingsFormProps) {
         {pending ? (
           <>
             <LoaderCircle className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-            Saving...
+            Shranjevanje ...
           </>
-        ) : "Save details"}
+        ) : "Shrani podatke"}
       </Button>
     </form>
   );

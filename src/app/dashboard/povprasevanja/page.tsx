@@ -14,9 +14,9 @@ export default async function ClientLeadsPage({ searchParams }: { searchParams: 
   ]);
 
   return (
-    <DashboardShell user={user} mode="client" title="Inquiries" subtitle="New inquiries waiting for your response.">
-      <Panel title="New inquiries">
-        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="No new inquiries." />
+    <DashboardShell user={user} mode="client" title="Povpraševanja" subtitle="Nova povpraševanja, ki čakajo na vaš odgovor.">
+      <Panel title="Nova povpraševanja">
+        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="Ni novih povpraševanj." />
         <PaginationFooter
           page={data.page}
           pageCount={data.pageCount}

@@ -14,9 +14,9 @@ export default async function WonLeadsPage({ searchParams }: { searchParams: Pro
   ]);
 
   return (
-    <DashboardShell user={user} mode="client" title="Won" subtitle="Inquiries that turned into booked work.">
-      <Panel title="Won">
-        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="No won jobs." />
+    <DashboardShell user={user} mode="client" title="Dogovorjeno" subtitle="Povpraševanja, ki so se spremenila v dogovorjeno delo.">
+      <Panel title="Dogovorjena dela">
+        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="Ni dogovorjenih del." />
         <PaginationFooter
           page={data.page}
           pageCount={data.pageCount}

@@ -33,6 +33,7 @@ export const smsStatusLabels = {
   sent: "Sent",
   delivered: "Delivered",
   failed: "Failed",
+  blocked: "Opted out",
 } as const;
 
 export const websiteRequestStatusLabels = {

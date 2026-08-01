@@ -14,9 +14,9 @@ export default async function QuoteSentLeadsPage({ searchParams }: { searchParam
   ]);
 
   return (
-    <DashboardShell user={user} mode="client" title="Quotes sent" subtitle="Inquiries for which you have sent a quote.">
-      <Panel title="Quotes sent">
-        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="No quotes sent." />
+    <DashboardShell user={user} mode="client" title="Ponudbe poslane" subtitle="Povpraševanja, za katera ste poslali ponudbo.">
+      <Panel title="Poslane ponudbe">
+        <LeadsList leads={data.leads} sentReviewLeadIds={sentReviewLeadIds} emptyText="Ni poslanih ponudb." />
         <PaginationFooter
           page={data.page}
           pageCount={data.pageCount}

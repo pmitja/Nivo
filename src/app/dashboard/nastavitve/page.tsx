@@ -4,7 +4,7 @@ import { CompanySettingsForm } from "@/components/dashboard/company-settings-for
 import { Button } from "@/components/ui/button";
 import { requireClientUser } from "@/lib/auth";
 import { getClientCompanyDocuments, getCompany } from "@/lib/dashboard-data";
-import { formatDate } from "@/lib/labels-en";
+import { formatDate } from "@/lib/labels";
 
 export default async function ClientSettingsPage() {
   const user = await requireClientUser();
@@ -14,41 +14,41 @@ export default async function ClientSettingsPage() {
   ]);
 
   return (
-    <DashboardShell user={user} mode="client" title="Settings" subtitle="Company details and account settings.">
+    <DashboardShell user={user} mode="client" title="Nastavitve" subtitle="Podatki podjetja in nastavitve računa.">
       <div className="grid gap-6 xl:grid-cols-[1.1fr_.9fr]">
-        <Panel title="Company details">
+        <Panel title="Podatki podjetja">
           {company ? <CompanySettingsForm company={company} /> : null}
           <p className="mt-5 rounded-[14px] bg-[#FBFAFF] p-4 text-sm font-semibold leading-6 text-[#666271]">
-            The Obrtio team manages plan pricing, active services, billing and system settings.
+            Ekipa Obrtio upravlja cene paketov, aktivne storitve, plačila in sistemske nastavitve.
           </p>
         </Panel>
-        <Panel title="System details">
+        <Panel title="Sistemski podatki">
           <div className="grid gap-4">
             <div className="rounded-[14px] border border-[#EEEAF5] p-4">
-              <div className="text-xs font-extrabold uppercase tracking-[.08em] text-[#9A96A5]">Company logo</div>
+              <div className="text-xs font-extrabold uppercase tracking-[.08em] text-[#9A96A5]">Logotip podjetja</div>
               {company?.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={company.logoUrl}
-                  alt={`Company logo ${company.name}`}
+                  alt={`Logotip podjetja ${company.name}`}
                   className="mt-3 max-h-20 max-w-48 rounded-[10px] object-contain"
                 />
               ) : (
-                <div className="mt-1 font-extrabold">Not added</div>
+                <div className="mt-1 font-extrabold">Ni dodan</div>
               )}
             </div>
-            <Info label="Company" value={company?.name} />
+            <Info label="Podjetje" value={company?.name} />
             <Info label="Domena" value={company?.domain} />
-            <Info label="Website status" value={company?.websiteStatus} />
+            <Info label="Status spletne strani" value={company?.websiteStatus} />
             <Info label="Google Business Profil" value={company?.googleBusinessProfileStatus} />
             <Info label="SEO" value={company?.seoStatus} />
-            <Info label="Advertising" value={company?.advertisingStatus} />
+            <Info label="Oglaševanje" value={company?.advertisingStatus} />
           </div>
         </Panel>
-        <Panel title="Login security">
+        <Panel title="Varnost prijave">
           <ChangePasswordForm />
         </Panel>
-        <Panel title="Company documents">
+        <Panel title="Dokumenti podjetja">
           <div className="grid gap-2">
             {documents.length ? (
               documents.map((document) => (
@@ -68,7 +68,7 @@ export default async function ClientSettingsPage() {
                 </div>
               ))
             ) : (
-              <EmptyState text="No documents have been added yet." />
+              <EmptyState text="Dodan ni še noben dokument." />
             )}
           </div>
         </Panel>
@@ -81,7 +81,7 @@ function Info({ label, value }: { label: string; value?: string | null }) {
   return (
     <div className="rounded-[14px] border border-[#EEEAF5] p-4">
       <div className="text-xs font-extrabold uppercase tracking-[.08em] text-[#9A96A5]">{label}</div>
-      <div className="mt-1 font-extrabold">{value || "Not provided"}</div>
+      <div className="mt-1 font-extrabold">{value || "Ni podatka"}</div>
     </div>
   );
 }

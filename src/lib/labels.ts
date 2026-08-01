@@ -51,6 +51,7 @@ export const smsStatusLabels = {
   sent: "Poslano",
   delivered: "Dostavljeno",
   failed: "Napaka",
+  blocked: "Odjavljen",
 } as const;
 
 export const websiteRequestStatusLabels = {

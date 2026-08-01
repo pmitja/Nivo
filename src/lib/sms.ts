@@ -1,7 +1,9 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { smsMessages } from "@/db/schema";
+import { companies, smsMessages } from "@/db/schema";
+import { DEFAULT_COUNTRY, normalizePhone } from "@/lib/phone";
+import { isOptedOut } from "@/lib/sms-optout";
 export { contractorLeadSms, customerLeadConfirmationSms, googleReviewSms, SMS_MAX_LENGTH, toGsm7 } from "@/lib/sms-copy";
 
 const SEVEN_SMS_URL = "https://gateway.seven.io/api/sms";
@@ -64,14 +66,8 @@ function signingHeaders(url: string, body: string): Record<string, string> {
   };
 }
 
-function toE164(phone: string) {
-  const cleaned = phone.trim().replace(/[^\d+]/g, "");
-  if (cleaned.startsWith("+")) return cleaned;
-  if (cleaned.startsWith("00")) return `+${cleaned.slice(2)}`;
-  if (cleaned.startsWith("386")) return `+${cleaned}`;
-  if (cleaned.startsWith("0")) return `+386${cleaned.slice(1)}`;
-  return `+386${cleaned}`;
-}
+/** Sporocila, ki jih odjava ne sme ustaviti, ni. STOP pomeni STOP za vse. */
+export type SendSmsResult = { status: "sent" | "blocked" };
 
 function sevenError(payload: SevenSendResponse | null, httpStatus: number, rawBody: string) {
   const message = payload?.messages?.[0];
@@ -98,15 +94,53 @@ function sevenError(payload: SevenSendResponse | null, httpStatus: number, rawBo
     : `Seven.io je vrnil status ${httpStatus} brez odgovora.`;
 }
 
-export async function sendSms(messageId: string, phone: string, message: string) {
+/**
+ * Preveri odjavo in vrne drzavo podjetja, po kateri normaliziramo stevilko.
+ *
+ * Preverjanje je namenoma tukaj in ne pri klicateljih: vsaka nova pot
+ * posiljanja ga tako dobi samodejno. Ce bi bilo pri klicateljih, bi ga nekdo
+ * enkrat pozabil, in to je natanko tista napaka, ki se meri na sporocilo.
+ */
+async function resolveSendContext(messageId: string, phone: string) {
+  const [row] = await db
+    .select({ companyId: smsMessages.companyId, country: companies.country })
+    .from(smsMessages)
+    .leftJoin(companies, eq(companies.id, smsMessages.companyId))
+    .where(eq(smsMessages.id, messageId))
+    .limit(1);
+
+  const country = row?.country ?? DEFAULT_COUNTRY;
+  const blocked = row?.companyId ? await isOptedOut(row.companyId, phone, country) : false;
+
+  return { country, blocked };
+}
+
+export async function sendSms(messageId: string, phone: string, message: string): Promise<SendSmsResult> {
   const apiKey = process.env.SEVEN_API_KEY;
 
   if (!apiKey) {
     throw new Error("Okoljska spremenljivka SEVEN_API_KEY ni nastavljena.");
   }
 
+  const { country, blocked } = await resolveSendContext(messageId, phone);
+
+  if (blocked) {
+    // Odjava ni napaka pri posiljanju, zato je ne belezimo kot failed:
+    // sicer bi v dnevniku izgledala kot tehnicna tezava, ki jo je treba resiti.
+    await db
+      .update(smsMessages)
+      .set({
+        status: "blocked",
+        provider: SMS_PROVIDER,
+        errorMessage: "Prejemnik je odjavljen od SMS sporočil (STOP).",
+      })
+      .where(eq(smsMessages.id, messageId));
+
+    return { status: "blocked" };
+  }
+
   const body = JSON.stringify({
-    to: toE164(phone),
+    to: normalizePhone(phone, country),
     text: message,
     from: process.env.SEVEN_SMS_FROM || undefined,
     // Naš ID sporočila potujemo naprej, da ga vidimo v seven.io dnevniku.
@@ -151,6 +185,8 @@ export async function sendSms(messageId: string, phone: string, message: string)
         errorMessage: null,
       })
       .where(eq(smsMessages.id, messageId));
+
+    return { status: "sent" };
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : "Pošiljanje SMS-a ni uspelo.";
 
