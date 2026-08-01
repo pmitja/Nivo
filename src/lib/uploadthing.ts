@@ -1,4 +1,3 @@
-import sharp from "sharp";
 import { UTApi } from "uploadthing/server";
 
 export const utapi = new UTApi({
@@ -53,6 +52,10 @@ export async function prepareLogoFile(companyId: string, file: File) {
     return { file: preparedFile, customId };
   }
 
+  // Sharp vsebuje platformno odvisne native knjižnice. Naložimo ga šele pri
+  // dejanski obdelavi logotipa, da dashboard poti, ki uvažajo server actions,
+  // niso odvisne od inicializacije Sharpa ob vsakem zahtevku.
+  const { default: sharp } = await import("sharp");
   const webp = await sharp(Buffer.from(await file.arrayBuffer()))
     .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 82, effort: 5 })
