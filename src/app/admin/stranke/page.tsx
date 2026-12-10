@@ -1,6 +1,7 @@
 import { DashboardShell, Panel, StatusPill } from "@/components/dashboard/dashboard-shell";
 import { createCompanyAction } from "@/app/actions";
 import { PaginationFooter } from "@/components/dashboard/pagination-footer";
+import { ResetClientPasswordDialog } from "@/components/dashboard/reset-client-password-dialog";
 import { Button } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Input } from "@/components/ui/input";
@@ -108,10 +109,11 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                 <div className="mt-3 text-xs font-bold uppercase tracking-[.06em] text-[#9A96A5]">
                   Dodano {formatDate(company.createdAt)} · AI pride kmalu
                 </div>
-                <div className="mt-4">
+                <div className="mt-4 flex flex-wrap gap-2">
                   <Button asChild variant="secondary" size="sm">
                     <Link href={`/admin/stranke/${company.id}`}>Odpri profil</Link>
                   </Button>
+                  <ResetClientPasswordDialog companyId={company.id} companyName={company.name} />
                 </div>
               </div>
             ))}

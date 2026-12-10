@@ -1,7 +1,7 @@
 "use server";
 
 import { compare, hash } from "bcryptjs";
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -18,6 +18,7 @@ import {
   reviewFeedbacks,
   reviewRequests,
   services,
+  sessions,
   supportTickets,
   users,
   websiteChangeRequests,
@@ -405,6 +406,73 @@ export async function changePasswordAction(_: unknown, formData: FormData) {
   });
 
   return { message: "Geslo je bilo uspešno posodobljeno.", ok: true };
+}
+
+function generateTemporaryPassword() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(14));
+  return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
+}
+
+export type ResetClientPasswordState = {
+  ok: boolean;
+  message: string;
+  password?: string;
+  email?: string;
+};
+
+export async function resetClientPasswordAction(
+  _: ResetClientPasswordState,
+  formData: FormData,
+): Promise<ResetClientPasswordState> {
+  const admin = await requireSuperAdmin();
+  const companyId = String(formData.get("companyId") ?? "");
+  const customPassword = String(formData.get("newPassword") ?? "").trim();
+
+  if (!companyId) {
+    return { ok: false, message: "Stranka ni bila izbrana." };
+  }
+
+  if (customPassword && customPassword.length < 10) {
+    return { ok: false, message: "Novo geslo mora imeti vsaj 10 znakov." };
+  }
+
+  const [clientUser] = await db
+    .select({ id: users.id, email: users.email })
+    .from(users)
+    .where(and(eq(users.companyId, companyId), eq(users.role, "client_admin")))
+    .orderBy(asc(users.createdAt))
+    .limit(1);
+
+  if (!clientUser) {
+    return { ok: false, message: "Ta stranka nima uporabniškega računa." };
+  }
+
+  const password = customPassword || generateTemporaryPassword();
+
+  await db
+    .update(users)
+    .set({ passwordHash: await hash(password, 12), updatedAt: new Date() })
+    .where(eq(users.id, clientUser.id));
+
+  // Odjavi stranko z vseh naprav, da staro geslo/seja ne velja več.
+  await db.delete(sessions).where(eq(sessions.userId, clientUser.id));
+
+  await db.insert(auditLogs).values({
+    companyId,
+    userId: admin.id,
+    action: "password_reset_by_admin",
+    entityType: "user",
+    entityId: clientUser.id,
+    metadata: { source: "super_admin_dashboard", generated: !customPassword },
+  });
+
+  return {
+    ok: true,
+    message: "Geslo je bilo ponastavljeno.",
+    password,
+    email: clientUser.email,
+  };
 }
 
 export async function updateClientCompanySettingsAction(_: unknown, formData: FormData) {
