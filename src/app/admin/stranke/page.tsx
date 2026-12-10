@@ -103,6 +103,14 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                       {company.contactName} · {company.email} · {company.phone}
                     </div>
                     <div className="mt-1 text-sm text-[#8A8694]">{company.city || "Lokacija ni vpisana"}, {company.country} · {company.domain || "Domena ni vpisana"}</div>
+                    <div className="mt-1 text-sm font-semibold text-[#686473]">
+                      Prijava: {company.loginEmail ?? "ni uporabniškega računa"}
+                      {company.loginEmail && company.loginEmail !== company.email.toLowerCase().trim() ? (
+                        <span className="ml-2 rounded-full bg-[#FFF8EB] px-2 py-0.5 text-xs font-bold text-[#8A5A00]">
+                          drugačna od e-pošte podjetja
+                        </span>
+                      ) : null}
+                    </div>
                   </div>
                   <StatusPill>{companyStatusLabels[company.status]}</StatusPill>
                 </div>
@@ -113,7 +121,12 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                   <Button asChild variant="secondary" size="sm">
                     <Link href={`/admin/stranke/${company.id}`}>Odpri profil</Link>
                   </Button>
-                  <ResetClientPasswordDialog companyId={company.id} companyName={company.name} />
+                  <ResetClientPasswordDialog
+                    companyId={company.id}
+                    companyName={company.name}
+                    loginEmail={company.loginEmail}
+                    companyEmail={company.email}
+                  />
                 </div>
               </div>
             ))}

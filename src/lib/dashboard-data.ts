@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   auditLogs,
@@ -213,8 +213,23 @@ export async function getAdminCompaniesPage(page = 1, pageSize = 5) {
     .limit(pageSize)
     .offset(offset);
 
+  // E-pošta za prijavo se lahko razlikuje od e-pošte podjetja, zato jo admin vidi posebej.
+  const loginUsers = rows.length
+    ? await db
+        .select({ companyId: users.companyId, email: users.email })
+        .from(users)
+        .where(and(inArray(users.companyId, rows.map((row) => row.id)), eq(users.role, "client_admin")))
+        .orderBy(asc(users.createdAt))
+    : [];
+  const loginEmailByCompany = new Map<string, string>();
+  for (const user of loginUsers) {
+    if (user.companyId && !loginEmailByCompany.has(user.companyId)) {
+      loginEmailByCompany.set(user.companyId, user.email);
+    }
+  }
+
   return {
-    companies: rows,
+    companies: rows.map((row) => ({ ...row, loginEmail: loginEmailByCompany.get(row.id) ?? null })),
     total: total.value,
     page: safePage,
     pageSize,

@@ -1,7 +1,7 @@
 "use server";
 
 import { compare, hash } from "bcryptjs";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, ne } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -427,14 +427,25 @@ export async function resetClientPasswordAction(
 ): Promise<ResetClientPasswordState> {
   const admin = await requireSuperAdmin();
   const companyId = String(formData.get("companyId") ?? "");
-  const customPassword = String(formData.get("newPassword") ?? "").trim();
+  // Gesla ne obrezujemo: prijava ga primerja dobesedno, zato bi obrezano geslo
+  // pri prijavi s presledkom zavrnila.
+  const customPassword = String(formData.get("newPassword") ?? "");
+  const requestedEmail = String(formData.get("loginEmail") ?? "").toLowerCase().trim();
 
   if (!companyId) {
     return { ok: false, message: "Stranka ni bila izbrana." };
   }
 
+  if (customPassword && customPassword.trim() !== customPassword) {
+    return { ok: false, message: "Geslo se ne sme začeti ali končati s presledkom." };
+  }
+
   if (customPassword && customPassword.length < 10) {
     return { ok: false, message: "Novo geslo mora imeti vsaj 10 znakov." };
+  }
+
+  if (requestedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail)) {
+    return { ok: false, message: "E-pošta za prijavo ni veljavna." };
   }
 
   const [clientUser] = await db
@@ -448,11 +459,25 @@ export async function resetClientPasswordAction(
     return { ok: false, message: "Ta stranka nima uporabniškega računa." };
   }
 
+  const loginEmail = requestedEmail || clientUser.email;
+  const emailChanged = loginEmail !== clientUser.email;
+
+  if (emailChanged) {
+    const [taken] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(and(eq(users.email, loginEmail), ne(users.id, clientUser.id)))
+      .limit(1);
+    if (taken) {
+      return { ok: false, message: "To e-pošto za prijavo že uporablja drug račun." };
+    }
+  }
+
   const password = customPassword || generateTemporaryPassword();
 
   await db
     .update(users)
-    .set({ passwordHash: await hash(password, 12), updatedAt: new Date() })
+    .set({ email: loginEmail, passwordHash: await hash(password, 12), updatedAt: new Date() })
     .where(eq(users.id, clientUser.id));
 
   // Odjavi stranko z vseh naprav, da staro geslo/seja ne velja več.
@@ -464,14 +489,20 @@ export async function resetClientPasswordAction(
     action: "password_reset_by_admin",
     entityType: "user",
     entityId: clientUser.id,
-    metadata: { source: "super_admin_dashboard", generated: !customPassword },
+    metadata: {
+      source: "super_admin_dashboard",
+      generated: !customPassword,
+      ...(emailChanged ? { previousEmail: clientUser.email, newEmail: loginEmail } : {}),
+    },
   });
+
+  revalidatePath("/admin/stranke");
 
   return {
     ok: true,
     message: "Geslo je bilo ponastavljeno.",
     password,
-    email: clientUser.email,
+    email: loginEmail,
   };
 }
 

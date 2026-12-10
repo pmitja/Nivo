@@ -11,7 +11,17 @@ import { Label } from "@/components/ui/label";
 
 const initialState: ResetClientPasswordState = { ok: false, message: "" };
 
-export function ResetClientPasswordDialog({ companyId, companyName }: { companyId: string; companyName: string }) {
+export function ResetClientPasswordDialog({
+  companyId,
+  companyName,
+  loginEmail,
+  companyEmail,
+}: {
+  companyId: string;
+  companyName: string;
+  loginEmail: string | null;
+  companyEmail: string;
+}) {
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
 
@@ -36,13 +46,30 @@ export function ResetClientPasswordDialog({ companyId, companyName }: { companyI
             {companyName}
           </DialogDescription>
         </DialogHeader>
-        <ResetForm key={formKey} companyId={companyId} onDone={() => handleOpenChange(false)} />
+        <ResetForm
+          key={formKey}
+          companyId={companyId}
+          loginEmail={loginEmail}
+          companyEmail={companyEmail}
+          onDone={() => handleOpenChange(false)}
+        />
       </DialogContent>
     </Dialog>
   );
 }
 
-function ResetForm({ companyId, onDone }: { companyId: string; onDone: () => void }) {
+function ResetForm({
+  companyId,
+  loginEmail,
+  companyEmail,
+  onDone,
+}: {
+  companyId: string;
+  loginEmail: string | null;
+  companyEmail: string;
+  onDone: () => void;
+}) {
+  const emailsDiffer = Boolean(loginEmail) && loginEmail !== companyEmail.toLowerCase().trim();
   const [state, action, pending] = useActionState(resetClientPasswordAction, initialState);
   const [copied, setCopied] = useState(false);
 
@@ -86,6 +113,28 @@ function ResetForm({ companyId, onDone }: { companyId: string; onDone: () => voi
         Staro geslo bo prenehalo delovati, stranka pa bo odjavljena z vseh naprav. Če polje pustite prazno, sistem ustvari
         varno začasno geslo.
       </p>
+      {!loginEmail ? (
+        <p className="rounded-[12px] bg-[#FFF5F5] px-4 py-3 text-sm font-bold text-[#9B2C2C]">
+          Ta stranka nima uporabniškega računa za prijavo.
+        </p>
+      ) : null}
+      {emailsDiffer ? (
+        <p className="rounded-[12px] bg-[#FFF8EB] px-4 py-3 text-sm font-semibold text-[#8A5A00]">
+          E-pošta za prijavo (<strong>{loginEmail}</strong>) se razlikuje od e-pošte podjetja (<strong>{companyEmail}</strong>).
+          Stranka se prijavi z e-pošto za prijavo. Če želite, jo spodaj spremenite.
+        </p>
+      ) : null}
+      <div className="grid gap-2">
+        <Label htmlFor={`reset-email-${companyId}`}>E-pošta za prijavo</Label>
+        <Input
+          id={`reset-email-${companyId}`}
+          name="loginEmail"
+          type="email"
+          autoComplete="off"
+          required
+          defaultValue={loginEmail ?? ""}
+        />
+      </div>
       <div className="grid gap-2">
         <Label htmlFor={`reset-password-${companyId}`}>Novo geslo (neobvezno)</Label>
         <Input
