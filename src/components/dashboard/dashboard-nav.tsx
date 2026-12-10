@@ -10,7 +10,6 @@ import {
   Home,
   LifeBuoy,
   Megaphone,
-  MessageSquareText,
   MoreHorizontal,
   Send,
   Settings,
@@ -36,7 +35,6 @@ const adminNav: NavItem[] = [
   { href: "/admin", label: "Pregled", icon: Home },
   { href: "/admin/stranke", label: "Stranke", icon: Building2 },
   { href: "/admin/povprasevanja", label: "Povpraševanja", icon: FileText },
-  { href: "/admin/sms-log", label: "SMS statistika", icon: MessageSquareText },
   { href: "/admin/google-ocene", label: "Google ocene", icon: Star },
   { href: "/admin/kampanje", label: "Kampanje", icon: Megaphone, comingSoon: true },
   { href: "/admin/nagovori", label: "Nagovori", icon: Send },
@@ -62,7 +60,6 @@ const clientNav: NavItem[] = [
     ],
   },
   { href: "/dashboard/stranke", label: "Stranke", icon: Users },
-  { href: "/dashboard/sms", label: "SMS", icon: MessageSquareText },
   { href: "/dashboard/google-ocene", label: "Google ocene", icon: Star },
   { href: "/dashboard/kampanje", label: "Kampanje", icon: Megaphone, comingSoon: true },
   { href: "/dashboard/spletna-stran", label: "Spletna stran", icon: Building2 },
@@ -157,7 +154,7 @@ export function MobileTabs({ mode }: { mode: "admin" | "client" }) {
   const activeParent = nav.find((item) => item.children && isItemActive(item));
   const primaryHrefs = mode === "admin"
     ? ["/admin", "/admin/stranke", "/admin/povprasevanja", "/admin/zahtevki"]
-    : ["/dashboard", "/dashboard/povprasevanja", "/dashboard/stranke", "/dashboard/sms"];
+    : ["/dashboard", "/dashboard/povprasevanja", "/dashboard/stranke", "/dashboard/google-ocene"];
   const primaryItems = primaryHrefs.map((href) => nav.find((item) => item.href === href)).filter((item): item is NavItem => Boolean(item));
   const moreItems = nav.filter((item) => !primaryHrefs.includes(item.href));
   const isMoreActive = moreItems.some(isItemActive);

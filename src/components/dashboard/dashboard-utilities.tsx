@@ -8,12 +8,12 @@ import { useMemo, useState } from "react";
 const pages = {
   admin: [
     ["Pregled", "/admin"], ["Stranke", "/admin/stranke"], ["Povpraševanja", "/admin/povprasevanja"],
-    ["SMS log", "/admin/sms-log"], ["Google ocene", "/admin/google-ocene"], ["Zahtevki", "/admin/zahtevki"],
+    ["Google ocene", "/admin/google-ocene"], ["Zahtevki", "/admin/zahtevki"],
     ["Storitve", "/admin/storitve"], ["Plačila", "/admin/placila"], ["Nastavitve", "/admin/nastavitve"],
   ],
   client: [
     ["Pregled", "/dashboard"], ["Povpraševanja", "/dashboard/povprasevanja"], ["Stranke", "/dashboard/stranke"],
-    ["SMS", "/dashboard/sms"], ["Google ocene", "/dashboard/google-ocene"], ["Spletna stran", "/dashboard/spletna-stran"],
+    ["Google ocene", "/dashboard/google-ocene"], ["Spletna stran", "/dashboard/spletna-stran"],
     ["Analitika", "/dashboard/analitika"], ["Podpora", "/dashboard/podpora"], ["Nastavitve", "/dashboard/nastavitve"],
   ],
 } satisfies Record<"admin" | "client", [string, string][]>;

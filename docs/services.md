@@ -2,9 +2,9 @@
 
 ## Osnovni paket — 99 €/mesec ali 950 € za 12 mesecev
 
-Vključuje profesionalno spletno stran do 5 podstrani, popolno skrb ekipe Obrtio za vsebino in delovanje strani, gostovanje, vzdrževanje, kontaktne obrazce, SMS obvestilo obrtniku, e-poštno potrdilo stranki, sistem za zbiranje Google ocen, marketinške kampanje, referral kampanje, analitiko in podporo.
+Vključuje profesionalno spletno stran do 5 podstrani, popolno skrb ekipe Obrtio za vsebino in delovanje strani, gostovanje, vzdrževanje, kontaktne obrazce, e-poštno obvestilo obrtniku, e-poštno potrdilo stranki, sistem za zbiranje Google ocen, marketinške kampanje, referral kampanje, analitiko in podporo.
 
-Brez vezave. Če stranka odpove, se spletna stran odstrani ali deaktivira, dashboard se deaktivira, avtomatizacije se izklopijo in SMS sistem se izklopi.
+Brez vezave. Če stranka odpove, se spletna stran odstrani ali deaktivira, dashboard se deaktivira in avtomatizacije se izklopijo.
 
 ## Profesionalna spletna stran
 
@@ -16,7 +16,7 @@ Spletna stran mora imeti jasen hero, CTA gumb, kontaktni obrazec, seznam storite
 
 Obrazec zbira ime, telefon, email, lokacijo, tip storitve, sporočilo, soglasje za obdelavo podatkov in opcijsko marketinško soglasje.
 
-Ko je obrazec oddan, se povpraševanje shrani v dashboard, obrtnik prejme SMS, stranka prejme e-poštno potrdilo in povpraševanje se prikaže v modulu Povpraševanja.
+Ko je obrazec oddan, se povpraševanje shrani v dashboard, obrtnik prejme e-poštno obvestilo, stranka prejme e-poštno potrdilo in povpraševanje se prikaže v modulu Povpraševanja.
 
 ## AI dodatek — pride kmalu
 
@@ -46,4 +46,4 @@ Referral kampanja pomaga stranki pridobiti priporočila. Za MVP jih lahko Super 
 
 Marketinške kampanje pomagajo aktivirati obstoječe kontakte: sezonske akcije, popusti, promocije in podobno.
 
-Marketinški SMS se sme poslati samo kontaktom, ki imajo marketinško soglasje.
+Marketinško sporočilo se sme poslati samo kontaktom, ki imajo marketinško soglasje.

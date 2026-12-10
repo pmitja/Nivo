@@ -9,7 +9,7 @@ import {
   getCompany,
   getCompletedReviewCandidatesPage,
 } from "@/lib/dashboard-data";
-import { formatDate, smsStatusLabels } from "@/lib/labels";
+import { formatDate, reviewRequestStatusLabels } from "@/lib/labels";
 
 export default async function ClientReviewsPage({
   searchParams,
@@ -101,7 +101,7 @@ export default async function ClientReviewsPage({
                     <div className="text-sm font-extrabold">{request.phone}</div>
                     <div className="mt-1 text-xs font-semibold text-[#777382]">{formatDate(request.createdAt)}</div>
                   </div>
-                  <StatusPill>{smsStatusLabels[request.status]}</StatusPill>
+                  <StatusPill>{reviewRequestStatusLabels[request.status]}</StatusPill>
                 </div>
               ))
             ) : (

@@ -4,15 +4,15 @@ Super Admin je interna ekipa oziroma lastnik platforme. Upravlja podjetja, upora
 
 ## Kaj Super Admin NE vidi
 
-Povpraševanja, SMS-i, Google ocene in CRM kontakti naročnikov so podatki strank naših strank. Pripadajo obrtniku in jih Super Admin ne vidi — ne v seznamih, ne v profilu podjetja.
+Povpraševanja, Google ocene in CRM kontakti naročnikov so podatki strank naših strank. Pripadajo obrtniku in jih Super Admin ne vidi — ne v seznamih, ne v profilu podjetja.
 
-Na voljo so samo agregatni števci (koliko povpraševanj, koliko SMS-ov, koliko dostavljenih in neuspelih, koliko ocen), da lahko ekipa preveri, ali sistem pri stranki deluje. Nikoli imena, telefonske številke, e-pošte ali vsebine sporočil.
+Na voljo so samo agregatni števci (koliko povpraševanj, koliko ocen), da lahko ekipa preveri, ali sistem pri stranki deluje. Nikoli imena, telefonske številke, e-pošte ali vsebine sporočil.
 
 Izjema: brezplačni posveti, oddani na obrtio.si, so Obrtiova lastna povpraševanja in jih Super Admin vidi v celoti.
 
 ## Pregled
 
-Prikazuj: aktivne stranke, nove stranke ta mesec, MRR, število poslanih SMS-ov, število novih povpraševanj, odprte zahtevke, aktivne kampanje, zapadla plačila in zadnje posvete z obrtio.si.
+Prikazuj: aktivne stranke, nove stranke ta mesec, MRR, število novih povpraševanj, odprte zahtevke, aktivne kampanje, zapadla plačila in zadnje posvete z obrtio.si.
 
 ## Stranke / Companies
 
@@ -26,7 +26,7 @@ Statusi stranke: Aktivna, V pripravi, Čaka na vsebino, Čaka na plačilo, Zača
 
 ## Profil stranke
 
-Prikaži osnovne podatke, kontaktne podatke, paket, dodatke, aktivne storitve, domeno, status spletne strani, Google review link, zahtevke, interne zapiske in zgodovino aktivnosti. Za povpraševanja, SMS-e, CRM kontakte in ocene prikaži samo števce, brez vsebine.
+Prikaži osnovne podatke, kontaktne podatke, paket, dodatke, aktivne storitve, domeno, status spletne strani, Google review link, zahtevke, interne zapiske in zgodovino aktivnosti. Za povpraševanja, CRM kontakte in ocene prikaži samo števce, brez vsebine.
 
 Akcije: Uredi podjetje, Deaktiviraj podjetje, Dodaj opombo, Odpri dashboard kot stranka, Pošlji obvestilo, Dodaj storitev, Označi storitev kot zaključeno.
 
@@ -44,19 +44,15 @@ Super Admin vidi vsa povpraševanja vseh strank.
 
 V istem pregledu vidi tudi brezplačne posvete, oddane na `obrtio.si/kontakt`. Posvet se neposredno shrani v bazo kot novo povpraševanje, obiskovalec pa samodejno prejme potrditveno e-pošto.
 
-Povpraševanje vsebuje ime, telefon, email, lokacijo, storitev, sporočilo, podjetje, status, datum, vir in SMS status. AI povzetki pridejo kasneje.
+Povpraševanje vsebuje ime, telefon, email, lokacijo, storitev, sporočilo, podjetje, status, datum in vir. AI povzetki pridejo kasneje.
 
 Statusi: Novo, Kontaktirano, Ponudba poslana, Dogovorjeno, Zaključeno, Izgubljeno.
 
-## SMS log
-
-Super Admin vidi vse poslane SMS-e z vsebino, statusom, ponudnikom, ceno in napakami.
-
 ## Kampanje
 
-Super Admin pripravlja in upravlja SMS, referral, Google Ads, Facebook Ads, Instagram Ads in TikTok Ads kampanje.
+Super Admin pripravlja in upravlja referral, Google Ads, Facebook Ads, Instagram Ads in TikTok Ads kampanje.
 
-Marketinški SMS se lahko pošlje samo kontaktom, ki imajo `marketing_consent = true`.
+Marketinško sporočilo se lahko pošlje samo kontaktom, ki imajo `marketing_consent = true`.
 
 ## Storitve
 

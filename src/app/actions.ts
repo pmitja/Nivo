@@ -18,7 +18,6 @@ import {
   reviewFeedbacks,
   reviewRequests,
   services,
-  smsMessages,
   supportTickets,
   users,
   websiteChangeRequests,
@@ -26,8 +25,7 @@ import {
 } from "@/db/schema";
 import type { ContactFormField } from "@/db/schema";
 import { requireClientUser, requireSuperAdmin, requireUser } from "@/lib/auth";
-import { googleReviewSms } from "@/lib/sms-copy";
-import { sendSms } from "@/lib/sms";
+import { sendReviewRequestEmail } from "@/lib/email";
 import {
   isUploadableCompanyDocument,
   prepareDocumentFile,
@@ -731,8 +729,8 @@ export async function createCampaignAction(formData: FormData) {
   await db.insert(campaigns).values({
     companyId,
     name,
-    type: String(formData.get("type") ?? "sms") as "sms",
-    channel: String(formData.get("channel") ?? "SMS"),
+    type: String(formData.get("type") ?? "referral") as "referral",
+    channel: String(formData.get("channel") ?? "E-pošta"),
     status: String(formData.get("status") ?? "draft") as "draft",
     message: String(formData.get("message") ?? "") || null,
   });
@@ -776,55 +774,6 @@ export async function confirmPreparedCampaignAction(formData: FormData) {
   revalidatePath("/admin/kampanje");
 }
 
-export async function sendReviewRequestAction(formData: FormData) {
-  const user = await requireClientUser();
-  const customerId = String(formData.get("customerId") ?? "");
-  const phone = String(formData.get("phone") ?? "");
-  const reviewUrl = String(formData.get("reviewUrl") ?? "");
-
-  if (!reviewUrl || !phone) {
-    return;
-  }
-
-  const [company] = await db.select().from(companies).where(eq(companies.id, user.companyId!)).limit(1);
-
-  const [request] = await db
-    .insert(reviewRequests)
-    .values({
-      companyId: user.companyId!,
-      customerId: customerId || null,
-      phone,
-      reviewUrl,
-      status: "sent",
-      sentAt: new Date(),
-    })
-    .returning();
-
-  const [sms] = await db
-    .insert(smsMessages)
-    .values({
-      companyId: user.companyId!,
-      customerId: customerId || null,
-      phone,
-      message: googleReviewSms(reviewUrl, company?.name, company?.country),
-      type: "google_review_request",
-      status: "pending",
-    })
-    .returning();
-
-  const result = await sendSms(sms.id, phone, sms.message);
-  await db
-    .update(reviewRequests)
-    .set(
-      result.status === "blocked"
-        ? { status: "failed" }
-        : { status: "sent", sentAt: new Date() },
-    )
-    .where(eq(reviewRequests.id, request.id));
-
-  revalidatePath("/dashboard/google-ocene");
-}
-
 export type SendReviewRequestState = { ok: boolean; message: string } | null;
 
 export async function sendReviewRequestForLeadAction(
@@ -841,6 +790,10 @@ export async function sendReviewRequestForLeadAction(
     return { ok: false, message: "Prošnje za oceno trenutno ni mogoče poslati." };
   }
 
+  if (!lead.email) {
+    return { ok: false, message: "Stranka nima e-poštnega naslova, zato prošnje ni mogoče poslati." };
+  }
+
   const [request] = await db
     .insert(reviewRequests)
     .values({
@@ -855,27 +808,14 @@ export async function sendReviewRequestForLeadAction(
 
   const publicReviewUrl = `${await getAppBaseUrl()}/ocena/${request.id}`;
 
-  const [sms] = await db
-    .insert(smsMessages)
-    .values({
-      companyId: user.companyId!,
-      customerId: lead.customerId || null,
-      leadId: lead.id,
-      phone: lead.phone,
-      message: googleReviewSms(publicReviewUrl, company.name, company.country),
-      type: "google_review_request",
-      status: "pending",
-    })
-    .returning();
-
   try {
-    const result = await sendSms(sms.id, lead.phone, sms.message);
-
-    if (result.status === "blocked") {
-      await db.update(reviewRequests).set({ status: "failed" }).where(eq(reviewRequests.id, request.id));
-      revalidatePath("/dashboard/google-ocene");
-      return { ok: false, message: "Stranka se je odjavila od SMS sporočil." };
-    }
+    await sendReviewRequestEmail({
+      customerEmail: lead.email,
+      companyEmail: company.email,
+      customerName: lead.name,
+      companyName: company.name,
+      reviewUrl: publicReviewUrl,
+    });
 
     await db.update(reviewRequests).set({ status: "sent", sentAt: new Date() }).where(eq(reviewRequests.id, request.id));
     revalidatePath("/dashboard/google-ocene");

@@ -129,7 +129,7 @@ export default async function TradeCityPage({ params }: { params: Promise<Params
 
       <CtaBand
         title={`Ste ${trade.singular} v kraju ${cityName}?`}
-        text="Pridružite se sistemu Obrtio — dobite spletno stran, SMS obvestila in mesto v imeniku, kjer vas stranke same najdejo."
+        text="Pridružite se sistemu Obrtio — dobite spletno stran, e-poštna obvestila in mesto v imeniku, kjer vas stranke same najdejo."
       />
     </PageShell>
   );

@@ -72,7 +72,7 @@ function StepsVisual() {
 
         <div className="mt-5 flex items-center gap-3 rounded-[14px] bg-white/10 px-4 py-3 text-white backdrop-blur">
           <span className="nv-pulse h-2 w-2 shrink-0 rounded-full bg-[#7BE2B0]" />
-          <span className="text-[13px] font-semibold">Novo povpraševanje pravkar prejeto — SMS poslan</span>
+          <span className="text-[13px] font-semibold">Novo povpraševanje pravkar prejeto — obvestilo poslano</span>
         </div>
       </div>
     </div>

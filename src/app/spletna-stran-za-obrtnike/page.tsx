@@ -20,12 +20,12 @@ import { Button } from "@/components/ui/button";
 import { breadcrumbJsonLd, createMetadata, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 const description =
-  "Profesionalna spletna stran za obrtnike od 99 € mesečno. Vključeni so vsebina, gostovanje, vzdrževanje, obrazci, SMS obvestila in Google ocene.";
+  "Profesionalna spletna stran za obrtnike od 99 € mesečno. Vključeni so vsebina, gostovanje, vzdrževanje, obrazci, e-poštna obvestila in Google ocene.";
 
 const faqs = [
   {
     q: "Koliko stane spletna stran za obrtnika?",
-    a: "Obrtio osnovni paket stane 99 € na mesec ali 950 € za 12 mesecev. Vključuje izdelavo spletne strani do pet podstrani, gostovanje, vzdrževanje, obrazce, SMS obvestila, zbiranje Google ocen, analitiko in podporo.",
+    a: "Obrtio osnovni paket stane 99 € na mesec ali 950 € za 12 mesecev. Vključuje izdelavo spletne strani do pet podstrani, gostovanje, vzdrževanje, obrazce, e-poštna obvestila, zbiranje Google ocen, analitiko in podporo.",
   },
   {
     q: "Koliko časa traja izdelava spletne strani?",
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Kako dobim obvestilo o novem povpraševanju?",
-    a: "Ko obiskovalec odda obrazec, obrtnik takoj prejme SMS, stranka pa e-poštno potrdilo. Povpraševanje se shrani tudi v preglednem sistemu.",
+    a: "Ko obiskovalec odda obrazec, obrtnik takoj prejme e-poštno obvestilo, stranka pa potrdilo. Povpraševanje se shrani tudi v preglednem sistemu.",
   },
   {
     q: "Ali je spletna stran prilagojena iskanju na Googlu?",
@@ -54,7 +54,7 @@ const benefits = [
   [MapPin, "Pripravljeno za lokalno iskanje", "Vsebino uredimo okoli vaše panoge, storitev in območja, na katerem sprejemate stranke."],
   [Gauge, "Hitro tudi na telefonu", "Stran je odzivna, pregledna in pripravljena za ljudi, ki izvajalca iščejo na terenu ali doma."],
   [MessageSquareText, "Obrazec za prava povpraševanja", "Stranko vprašamo po podatkih, ki jih potrebujete za hiter in konkreten prvi odziv."],
-  [BellRing, "SMS ob vsakem kontaktu", "O novem povpraševanju izveste takoj, stranka pa prejme e-poštno potrdilo."],
+  [BellRing, "Obvestilo ob vsakem kontaktu", "O novem povpraševanju izveste takoj, stranka pa prejme e-poštno potrdilo."],
   [Star, "Sistem za Google ocene", "Po opravljenem delu lahko stranki hitro pošljete prošnjo za oceno in gradite zaupanje."],
 ] as const;
 
@@ -148,7 +148,7 @@ export default function WebsiteForTradesPage() {
                 "Do pet podstrani",
                 "Mobilna izvedba",
                 "Kontaktni obrazci",
-                "SMS obvestila",
+                "E-poštna obvestila",
                 "E-poštna potrdila",
                 "Gostovanje in varnost",
                 "Spremembe vsebine",

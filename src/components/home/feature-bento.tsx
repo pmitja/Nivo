@@ -16,8 +16,8 @@ export function FeatureBento() {
           <BentoCard
             className="lg:col-span-2"
             icon={<Mail size={17} strokeWidth={2.3} />}
-            title="SMS obvestilo in e-poštno potrdilo"
-            desc="Ko nekdo odda povpraševanje, takoj prejmete SMS z imenom in podatki stranke. Stranka prejme potrdilo po e-pošti."
+            title="Obvestilo in potrdilo po e-pošti"
+            desc="Ko nekdo odda povpraševanje, takoj prejmete e-pošto z imenom in podatki stranke. Stranka prejme potrdilo po e-pošti."
           >
             <SmsVisual />
           </BentoCard>

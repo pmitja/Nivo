@@ -153,7 +153,7 @@ export function matchTrade(industry: string | null): Trade | undefined {
 
 export type DirectoryCompany = {
   /**
-   * `client` je naročnik Obrtio — povpraševanje gre skozi naš obrazec in sproži SMS.
+   * `client` je naročnik Obrtio — povpraševanje gre skozi naš obrazec in sproži obvestilo po e-pošti.
    * `listing` je izvajalec iz javnega imenika, ki še ni naša stranka — povpraševanje
    * gre po e-pošti neposredno njemu, mi ga samo preštejemo.
    */
@@ -278,7 +278,7 @@ export const getDirectoryCompanies = cache(async (country = "SI"): Promise<Direc
   ]);
 
   // Naročniki so vedno pred imenikom: pri njih povpraševanje pade v sistem
-  // in sproži SMS, zato je zanje tudi odziv hitrejši.
+  // in sproži obvestilo po e-pošti, zato je zanje tudi odziv hitrejši.
   return [...clients, ...listings].sort(
     (a, b) =>
       Number(b.kind === "client") - Number(a.kind === "client") ||
@@ -372,7 +372,7 @@ export function companyJsonLd(company: DirectoryCompany) {
 }
 
 export function companyContactUrl(company: DirectoryCompany): string {
-  // Naročnik dobi naš obrazec (povpraševanje pade v sistem in sproži SMS).
+  // Naročnik dobi naš obrazec (povpraševanje pade v sistem in sproži obvestilo po e-pošti).
   // Javni profil dobi sledeno preusmeritev na mailto oziroma tel — tako
   // preštejemo kontaktne namere, e-pošta pa ni v HTML za spam bote.
   if (company.kind === "client") return `/obrazec/${company.id}`;

@@ -26,7 +26,7 @@ export function HeroSection() {
           </h1>
           <p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-[1.58] text-[#54515E]">
             Postavimo vam spletno stran in sistem, ki poskrbi, da vsako novo povpraševanje prejmete takoj — tudi ko ste
-            na terenu. SMS obvestila za vas, e-poštna potrdila za stranke, Google ocene in kampanje na enem mestu.
+            na terenu. E-poštna obvestila za vas, potrdila za stranke, Google ocene in kampanje na enem mestu.
           </p>
           <p className="mt-4 text-[16.5px] font-semibold">
             Že od <span className="text-[#6A5AE0]">99 € / mesec.</span>
@@ -57,7 +57,7 @@ export function HeroSection() {
                 </div>
               </div>
               <div className="mt-2.5 rounded-[9px] bg-[#F8F7FB] px-2.5 py-2 text-[12.5px] leading-[1.4] text-[#54515E]">
-                Marko išče izvajalca za fasado. SMS poslan takoj.
+                Marko išče izvajalca za fasado. Obvestilo poslano takoj.
               </div>
             </div>
           </div>

@@ -24,12 +24,12 @@ export default function LoginPage() {
                   You do the work. We bring the customers.
                 </h1>
                 <p className="mt-5 max-w-[480px] text-[17px] leading-[1.65] text-[#D8D5E4]">
-                  Inquiries, customers, SMS messages, reviews and website requests in one clear system.
+                  Inquiries, customers, reviews and website requests in one clear system.
                 </p>
               </div>
             </div>
             <div className="grid gap-3 text-sm text-[#D8D5E4] sm:grid-cols-3">
-              <span>SMS alerts</span>
+              <span>Email alerts</span>
               <span>Google reviews</span>
               <span>Website</span>
             </div>

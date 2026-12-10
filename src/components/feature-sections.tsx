@@ -62,7 +62,7 @@ export function CheckList({ items, dark = false }: { items: string[]; dark?: boo
 }
 
 export function PhonePair({
-  contractorLabel = "Vi prejmete SMS",
+  contractorLabel = "Vi prejmete obvestilo",
   customerLabel = "Stranka prejme e-pošto",
   locale = "sl",
 }: {
@@ -102,7 +102,7 @@ function PhoneCard({ label, side, locale }: { label: string; side: "left" | "rig
           </div>
         ) : null}
         <div className={cn("text-[11px] text-[#A9A6B3]", isRight ? "self-end" : "self-start")}>
-          {isRight ? locale === "en" ? "Email confirmation · sent ✓" : "E-poštno potrdilo · poslano ✓" : locale === "en" ? "SMS · now" : "SMS · zdaj"}
+          {isRight ? locale === "en" ? "Email confirmation · sent ✓" : "E-poštno potrdilo · poslano ✓" : locale === "en" ? "Email · now" : "E-pošta · zdaj"}
         </div>
       </div>
     </div>

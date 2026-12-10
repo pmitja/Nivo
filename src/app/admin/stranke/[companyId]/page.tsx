@@ -47,7 +47,7 @@ export default async function AdminCompanyProfilePage({ params }: { params: Prom
       user={user}
       mode="admin"
       title={company.name}
-      subtitle="Profil stranke, storitve, povpraševanja, SMS zgodovina in interne nastavitve."
+      subtitle="Profil stranke, storitve, povpraševanja in interne nastavitve."
     >
       <div className="mb-5">
         <Button asChild variant="secondary" size="sm">
@@ -58,7 +58,7 @@ export default async function AdminCompanyProfilePage({ params }: { params: Prom
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <StatCard label="Povpraševanja" value={data.stats.leads} helper="Zadnjih 5" />
         <StatCard label="CRM kontakti" value={data.stats.customers} helper="Zadnjih 5" />
-        <StatCard label="SMS" value={data.stats.sms} helper="Zadnjih 5" />
+        <StatCard label="Zahteve za oceno" value={data.stats.reviewRequests} helper="Google ocene" />
         <StatCard label="Kontaktni obrazec" value={data.contactForm?.active === false ? "Izklopljen" : "Aktiven"} helper="Spletna stran" tone={data.contactForm?.active === false ? "amber" : "green"} />
         <StatCard label="Odprti zahtevki" value={data.stats.openRequests} helper="Spletna stran" tone="amber" />
       </div>
@@ -412,13 +412,12 @@ export default async function AdminCompanyProfilePage({ params }: { params: Prom
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <Panel title="Aktivnost stranke" eyebrow="Samo števci">
           <p className="mb-4 text-sm leading-6 text-[#777382]">
-            Povpraševanja, kontakti, SMS-i in ocene pripadajo stranki. Vidimo samo, koliko jih je — ne vsebine
+            Povpraševanja, kontakti in ocene pripadajo stranki. Vidimo samo, koliko jih je — ne vsebine
             in ne podatkov njihovih strank.
           </p>
           <div className="grid gap-2">
             <Info label="Povpraševanja" value={String(data.stats.leads)} />
             <Info label="CRM kontakti" value={String(data.stats.customers)} />
-            <Info label="Poslani SMS-i" value={String(data.stats.sms)} />
             <Info label="Zahteve za oceno" value={String(data.stats.reviewRequests)} />
             <Info label="Prejete ocene" value={String(data.stats.reviewFeedbacks)} />
           </div>

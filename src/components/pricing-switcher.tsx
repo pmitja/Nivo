@@ -54,7 +54,7 @@ const planFeatures = [
   "Gostovanje",
   "Popolna skrb za spletno stran",
   "Kontaktni obrazci",
-  "SMS sistem",
+  "E-poštna obvestila",
   "E-poštna potrdila strankam",
   "Sistem za ocene",
   "Marketinške kampanje",
@@ -149,7 +149,7 @@ function PlanCard({ period, active, planSet, locale }: { period: BillingPeriod; 
 
 function ActivePlanContent({ cta, locale }: { cta: string; locale: "sl" | "en" }) {
   const english = locale === "en";
-  const features = english ? ["Website (up to 5 pages)", "Hosting", "Fully managed website", "Contact forms", "SMS system", "Customer email confirmations", "Review system", "Marketing campaigns", "Referral campaigns", "Analytics", "Support", "Maintenance"] : planFeatures;
+  const features = english ? ["Website (up to 5 pages)", "Hosting", "Fully managed website", "Contact forms", "Email alerts", "Customer email confirmations", "Review system", "Marketing campaigns", "Referral campaigns", "Analytics", "Support", "Maintenance"] : planFeatures;
   return (
     <>
       <div className="mt-7 grid gap-3 sm:grid-cols-2">

@@ -106,7 +106,7 @@ customers
 - updated_at
 ```
 
-## sms_messages
+## sms_messages (ni več v uporabi)
 
 ```sql
 sms_messages

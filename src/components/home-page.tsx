@@ -30,7 +30,7 @@ const included = [
   "Profesionalna spletna stran do 5 podstrani",
   "Vsebina, gostovanje in vzdrževanje",
   "Kontaktni obrazci in pregled povpraševanj",
-  "SMS obvestilo ob novem povpraševanju",
+  "E-poštno obvestilo ob novem povpraševanju",
   "E-poštno potrdilo vaši stranki",
   "Sistem za pridobivanje Google ocen",
   "Marketinške in priporočilne akcije",
@@ -47,7 +47,7 @@ const englishCopy: Record<string, string> = {
   "Profesionalna spletna stran do 5 podstrani": "Professional website with up to 5 pages",
   "Vsebina, gostovanje in vzdrževanje": "Copy, hosting and maintenance",
   "Kontaktni obrazci in pregled povpraševanj": "Contact forms and inquiry management",
-  "SMS obvestilo ob novem povpraševanju": "Instant SMS alert for every new inquiry",
+  "E-poštno obvestilo ob novem povpraševanju": "Instant email alert for every new inquiry",
   "E-poštno potrdilo vaši stranki": "Email confirmation for your customer",
   "Sistem za pridobivanje Google ocen": "Google review request system",
   "Marketinške in priporočilne akcije": "Marketing and referral campaigns",
@@ -55,7 +55,7 @@ const englishCopy: Record<string, string> = {
   "Video predstavitev sistema Obrtio": "Obrtio system overview",
   "obrtio.si — predstavitev sistema": "obrtio.com — system overview",
   "Novo povpraševanje": "New inquiry",
-  "SMS poslan takoj": "SMS sent instantly",
+  "Obvestilo poslano takoj": "Alert sent instantly",
   "Google ocene": "Google reviews",
   "Več zaupanja. Več klicev.": "More trust. More calls.",
   "Celoten sistem za slovenske obrtnike": "The complete growth system for contractors",
@@ -74,7 +74,7 @@ const englishCopy: Record<string, string> = {
   "Več pravih povpraševanj": "More qualified inquiries",
   "Spletna stran jasno predstavi vaše storitve in obiskovalca usmeri do oddaje povpraševanja.": "Your website clearly presents your services and guides visitors toward requesting a quote.",
   "Odzovete se pravočasno": "Reply at the right time",
-  "Ob novem zanimanju prejmete SMS, stranka pa takoj dobi profesionalno e-poštno potrdilo.": "You receive an SMS for every new inquiry while the customer gets an immediate professional confirmation.",
+  "Ob novem zanimanju prejmete e-poštno obvestilo, stranka pa takoj dobi profesionalno potrdilo.": "You receive an email for every new inquiry while the customer gets an immediate professional confirmation.",
   "Zaupanje raste z ocenami": "Build trust with reviews",
   "Po opravljenem delu stranki enostavno pošljete prošnjo za Google oceno.": "After the job, send the customer a friendly Google review request in a few clicks.",
   "Enostaven potek": "A simple process",
@@ -84,7 +84,7 @@ const englishCopy: Record<string, string> = {
   "Profesionalna stran predstavi delo in zgradi zaupanje.": "A professional website presents your work and builds trust.",
   "Odda povpraševanje": "They send an inquiry",
   "Obrazec zbere vse podatke, ki jih potrebujete za prvi odziv.": "The form collects everything you need for the first response.",
-  "Vi prejmete SMS": "You receive an SMS",
+  "Vi prejmete obvestilo": "You get an alert",
   "Povpraševanje je takoj shranjeno v sistemu in na vašem telefonu.": "The inquiry is saved instantly in your dashboard and sent to your phone.",
   "Prenova strehe": "Roof replacement",
   "Novo": "New",
@@ -92,7 +92,7 @@ const englishCopy: Record<string, string> = {
   "Kranj": "Austin",
   "Streha, 180 m²": "Roof, 1,900 sq ft",
   "Pred 8 sekundami": "8 seconds ago",
-  "SMS obrtniku": "SMS to contractor",
+  "Obvestilo obrtniku": "Email to contractor",
   "Poslano takoj": "Sent instantly",
   "Potrdilo stranki": "Customer confirmation",
   "Dostavljeno": "Delivered",
@@ -105,8 +105,8 @@ const englishCopy: Record<string, string> = {
   "Namesto izgubljenih sporočil dobite urejen pregled strank, statusov in naslednjih akcij.": "Instead of lost messages, you get an organized view of customers, statuses and next actions.",
   "Povpraševanja · stranke · statusi · opombe": "Inquiries · customers · statuses · notes",
   "Več odličnih Google ocen": "More five-star Google reviews",
-  "Po opravljenem delu pošljete prijazno SMS prošnjo za oceno in postopoma gradite močnejši ugled.": "After each job, send a friendly SMS review request and build a stronger reputation over time.",
-  "SMS prošnja · povratne informacije · pregled": "SMS requests · feedback · overview",
+  "Po opravljenem delu pošljete prijazno prošnjo za oceno po e-pošti in postopoma gradite močnejši ugled.": "After each job, send a friendly review request by email and build a stronger reputation over time.",
+  "Prošnja po e-pošti · povratne informacije · pregled": "Email requests · feedback · overview",
   "Akcije za nove in obstoječe stranke": "Campaigns for new and past customers",
   "Ostanite v stiku s strankami in spodbudite nova naročila ali priporočila ob pravem času.": "Stay in touch with customers and encourage repeat work or referrals at the right time.",
   "Marketinške akcije · priporočila · rezultati": "Campaigns · referrals · results",
@@ -132,7 +132,7 @@ const englishCopy: Record<string, string> = {
   "Ali potrebujem tehnično znanje?": "Do I need technical knowledge?",
   "Ne. Sistem je pripravljen tako, da ga lahko uporablja podjetnik brez tehničnega znanja.": "No. The system is designed for busy business owners without technical knowledge.",
   "Kaj se zgodi, ko nekdo pošlje povpraševanje?": "What happens when someone sends an inquiry?",
-  "Vi prejmete SMS obvestilo, stranka prejme e-poštno potrdilo, povpraševanje pa se shrani v sistem.": "You receive an SMS alert, the customer receives an email confirmation and the inquiry is saved in your dashboard.",
+  "Vi prejmete e-poštno obvestilo, stranka prejme potrdilo, povpraševanje pa se shrani v sistem.": "You receive an email alert, the customer receives an email confirmation and the inquiry is saved in your dashboard.",
   "Za koga je to primerno?": "Who is Obrtio for?",
   "Za obrtnike, izvajalce in lokalna podjetja, ki pridobivajo stranke preko povpraševanj, priporočil, Google iskanja ali socialnih omrežij.": "For contractors and local service businesses that win customers through inquiries, referrals, Google or social media.",
   "Ali mi zagotavljate nove stranke?": "Do you guarantee new customers?",
@@ -204,7 +204,7 @@ function DashboardPreview({ locale = "sl" }: { locale?: "sl" | "en" }) {
         ariaLabel: "Obrtio system overview",
         browserLabel: "obrtio.com — system overview",
         inquiry: "New inquiry",
-        sms: "SMS sent instantly",
+        sms: "Alert sent instantly",
         reviews: "Google reviews",
         rating: "4.9",
       }
@@ -212,7 +212,7 @@ function DashboardPreview({ locale = "sl" }: { locale?: "sl" | "en" }) {
         ariaLabel: "Video predstavitev sistema Obrtio",
         browserLabel: "obrtio.si — predstavitev sistema",
         inquiry: "Novo povpraševanje",
-        sms: "SMS poslan takoj",
+        sms: "Obvestilo poslano takoj",
         reviews: "Google ocene",
         rating: "4,9",
       };
@@ -291,7 +291,7 @@ export function HomePage({ locale = "sl" }: { locale?: "sl" | "en" }) {
             <div className="mt-14 grid gap-5 md:grid-cols-3">
               {[
                 [MousePointerClick, "Več pravih povpraševanj", "Spletna stran jasno predstavi vaše storitve in obiskovalca usmeri do oddaje povpraševanja."],
-                [Clock3, "Odzovete se pravočasno", "Ob novem zanimanju prejmete SMS, stranka pa takoj dobi profesionalno e-poštno potrdilo."],
+                [Clock3, "Odzovete se pravočasno", "Ob novem zanimanju prejmete e-poštno obvestilo, stranka pa takoj dobi profesionalno potrdilo."],
                 [Star, "Zaupanje raste z ocenami", "Po opravljenem delu stranki enostavno pošljete prošnjo za Google oceno."],
               ].map(([Icon, title, text]) => {
                 const ItemIcon = Icon as typeof MousePointerClick;
@@ -307,7 +307,7 @@ export function HomePage({ locale = "sl" }: { locale?: "sl" | "en" }) {
               <div className="mt-9 space-y-6">{[
                 ["01", "Stranka vas najde", "Profesionalna stran predstavi delo in zgradi zaupanje."],
                 ["02", "Odda povpraševanje", "Obrazec zbere vse podatke, ki jih potrebujete za prvi odziv."],
-                ["03", "Vi prejmete SMS", "Povpraševanje je takoj shranjeno v sistemu in na vašem telefonu."],
+                ["03", "Vi prejmete obvestilo", "Povpraševanje je takoj shranjeno v sistemu in na vašem telefonu."],
               ].map(([number, title, text]) => <div key={number} className="flex gap-4"><span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-[11px] font-black text-[#B9B0FF]">{number}</span><div><h3 className="font-extrabold">{title}</h3><p className="mt-1 text-sm leading-6 text-[#9994A3]">{text}</p></div></div>)}</div>
             </div>
             <div className="relative">
@@ -315,7 +315,7 @@ export function HomePage({ locale = "sl" }: { locale?: "sl" | "en" }) {
               <div className="relative rounded-[26px] border border-white/10 bg-[#211D2A] p-4 shadow-2xl sm:p-7">
                 <div className="rounded-2xl bg-white p-5 text-[#17141F] sm:p-7"><div className="flex items-center justify-between"><div><div className="text-[11px] font-bold uppercase tracking-wider text-[#928D9B]">Novo povpraševanje</div><div className="mt-1 text-lg font-extrabold">Prenova strehe</div></div><span className="rounded-full bg-[#E9F8F1] px-3 py-1.5 text-[10px] font-bold text-[#16865D]">Novo</span></div><div className="mt-6 grid gap-3 sm:grid-cols-2">{[[UsersRound, "Tomaž Kovač"], [Globe2, "Kranj"], [MessageSquareText, "Streha, 180 m²"], [Clock3, "Pred 8 sekundami"]].map(([Icon, value]) => { const I = Icon as typeof UsersRound; return <div key={value as string} className="flex items-center gap-3 rounded-xl bg-[#F7F6FA] p-3.5 text-xs font-bold"><I size={15} className="text-[#6654DB]" />{value as string}</div> })}</div></div>
                 <div className="mx-auto my-3 h-7 w-px bg-white/15" />
-                <div className="grid gap-3 sm:grid-cols-2"><div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#6654DB]"><BellRing size={16} /></span><div><div className="text-xs font-bold">SMS obrtniku</div><div className="text-[10px] text-[#9994A3]">Poslano takoj</div></div></div></div><div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2D875F]"><MailCheck size={16} /></span><div><div className="text-xs font-bold">Potrdilo stranki</div><div className="text-[10px] text-[#9994A3]">Dostavljeno</div></div></div></div></div>
+                <div className="grid gap-3 sm:grid-cols-2"><div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#6654DB]"><BellRing size={16} /></span><div><div className="text-xs font-bold">Obvestilo obrtniku</div><div className="text-[10px] text-[#9994A3]">Poslano takoj</div></div></div></div><div className="rounded-2xl border border-white/10 bg-white/5 p-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2D875F]"><MailCheck size={16} /></span><div><div className="text-xs font-bold">Potrdilo stranki</div><div className="text-[10px] text-[#9994A3]">Dostavljeno</div></div></div></div></div>
               </div>
             </div>
           </div>
@@ -327,7 +327,7 @@ export function HomePage({ locale = "sl" }: { locale?: "sl" | "en" }) {
               {[
                 [Globe2, "Spletna stran, za katero skrbimo mi", "Pripravimo vsebino, slike in do pet podstrani. Poskrbimo tudi za gostovanje, spremembe in tehnično delovanje.", "Vsebina · slike · gostovanje · vzdrževanje"],
                 [MessageSquareText, "Vsa povpraševanja pregledno zbrana", "Namesto izgubljenih sporočil dobite urejen pregled strank, statusov in naslednjih akcij.", "Povpraševanja · stranke · statusi · opombe"],
-                [Star, "Več odličnih Google ocen", "Po opravljenem delu pošljete prijazno SMS prošnjo za oceno in postopoma gradite močnejši ugled.", "SMS prošnja · povratne informacije · pregled"],
+                [Star, "Več odličnih Google ocen", "Po opravljenem delu pošljete prijazno prošnjo za oceno po e-pošti in postopoma gradite močnejši ugled.", "Prošnja po e-pošti · povratne informacije · pregled"],
                 [Send, "Akcije za nove in obstoječe stranke", "Ostanite v stiku s strankami in spodbudite nova naročila ali priporočila ob pravem času.", "Marketinške akcije · priporočila · rezultati"],
               ].map(([Icon, title, text, meta]) => { const I = Icon as typeof Globe2; return <article key={title as string} className="group rounded-[24px] border border-[#E9E7EF] bg-white p-7 shadow-[0_14px_40px_rgba(28,23,46,.05)] sm:p-9"><div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#EEEAFE] text-[#6654DB]"><I size={22} /></span><ChevronRight size={20} className="text-[#C8C4D0] transition-transform group-hover:translate-x-1" /></div><h3 className="mt-7 text-[22px] font-extrabold tracking-[-.025em]">{title as string}</h3><p className="mt-3 max-w-[470px] text-[15px] leading-[1.75] text-[#66616E]">{text as string}</p><div className="mt-6 border-t border-[#EEECF2] pt-5 text-[11px] font-bold uppercase tracking-[.08em] text-[#8C8794]">{meta as string}</div></article> })}
             </div>

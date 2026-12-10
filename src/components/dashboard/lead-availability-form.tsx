@@ -53,7 +53,7 @@ export function LeadAvailabilityForm({
         <span>
           <span className="block text-sm font-bold text-[#24262B]">Trenutno ne sprejemamo novih povpraševanj</span>
           <span className="mt-1 block text-xs leading-5 text-[#777A83]">
-            Povpraševanja se še vedno shranijo, SMS obvestila pa so začasno ustavljena.
+            Povpraševanja se še vedno shranijo, obvestila po e-pošti pa so začasno ustavljena.
           </span>
         </span>
       </label>
@@ -77,7 +77,7 @@ export function LeadAvailabilityForm({
       ) : (
         <div className="flex items-start gap-3 rounded-xl bg-[#EEF9F4] p-3.5 text-sm text-[#176B4C]">
           <CalendarOff className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <p className="font-semibold leading-5">Povpraševanja sprejemate običajno, skupaj s SMS obvestili.</p>
+          <p className="font-semibold leading-5">Povpraševanja sprejemate običajno, skupaj z obvestili po e-pošti.</p>
         </div>
       )}
 

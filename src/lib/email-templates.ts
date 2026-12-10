@@ -261,3 +261,92 @@ ${ctaButton(`${SITE_URL}/kako-deluje`, "Kako deluje Obrtio")}
 
   return { subject: "Prejeli smo vaše povpraševanje — oglasimo se v 24 urah", html, text };
 }
+
+export type ContractorLeadNotification = {
+  companyName: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string | null;
+  location?: string | null;
+  service: string;
+  message?: string | null;
+  dashboardUrl: string;
+};
+
+/** Obvestilo obrtniku o novem povprasevanju. Nadomesti nekdanji SMS obrtniku. */
+export function contractorLeadNotificationEmail(lead: ContractorLeadNotification) {
+  const rows = [
+    detailRow("Name", lead.customerName),
+    detailRow("Phone", lead.customerPhone),
+    lead.customerEmail ? detailRow("Email", lead.customerEmail) : "",
+    lead.location ? detailRow("Location", lead.location) : "",
+    detailRow("Service", lead.service),
+    lead.message?.trim() ? detailRow("Message", lead.message, { multiline: true }) : "",
+  ].join("");
+
+  const html = layout({
+    preheader: `${lead.customerName} · ${lead.service}${lead.location ? ` · ${lead.location}` : ""}`,
+    body: `
+<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">New inquiry</div>
+<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">${escapeHtml(lead.customerName)} sent an inquiry</h1>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">A new inquiry for <strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> arrived through your website form.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;border:1px solid ${BORDER};border-radius:14px;border-collapse:separate;overflow:hidden;">
+${rows}
+</table>
+${ctaButton(lead.dashboardUrl, "Open in Obrtio")}
+${lead.customerEmail ? `<p style="margin:14px 0 0;font-size:13px;color:${FAINT};">Replying to this email goes directly to the customer.</p>` : ""}
+`,
+  });
+
+  const text = [
+    `New inquiry for ${lead.companyName}`,
+    "",
+    `Name: ${lead.customerName}`,
+    `Phone: ${lead.customerPhone}`,
+    lead.customerEmail ? `Email: ${lead.customerEmail}` : "",
+    lead.location ? `Location: ${lead.location}` : "",
+    `Service: ${lead.service}`,
+    lead.message?.trim() ? `Message: ${lead.message}` : "",
+    "",
+    `Open in Obrtio: ${lead.dashboardUrl}`,
+  ]
+    .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
+    .join("\n");
+
+  return { subject: `New inquiry: ${lead.customerName} (${lead.service})`, html, text };
+}
+
+export type ReviewRequest = {
+  customerName: string;
+  companyName: string;
+  reviewUrl: string;
+};
+
+/** Prosnja za Google oceno po opravljenem delu. Nadomesti nekdanji SMS za oceno. */
+export function reviewRequestEmail(request: ReviewRequest) {
+  const firstName = request.customerName.trim().split(/\s+/)[0];
+
+  const html = layout({
+    preheader: `How was your experience with ${request.companyName}?`,
+    body: `
+<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Thank you</div>
+<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Thanks for choosing ${escapeHtml(request.companyName)}, ${escapeHtml(firstName)}!</h1>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">We hope you are happy with the work. A short review takes less than a minute and helps us a lot.</p>
+${ctaButton(request.reviewUrl, "Leave a review")}
+<p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Best regards,<br><strong style="color:${INK};">${escapeHtml(request.companyName)}</strong></p>
+`,
+  });
+
+  const text = [
+    `Hi ${firstName},`,
+    "",
+    `thanks for choosing ${request.companyName}. We hope you are happy with the work.`,
+    "A short review takes less than a minute and helps us a lot:",
+    request.reviewUrl,
+    "",
+    "Best regards,",
+    request.companyName,
+  ].join("\n");
+
+  return { subject: `How was your experience with ${request.companyName}?`, html, text };
+}

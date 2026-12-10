@@ -40,7 +40,7 @@ Vključuje:
 - gostovanje
 - vzdrževanje
 - kontaktni obrazci
-- SMS obvestilo obrtniku
+- e-poštno obvestilo obrtniku o novem povpraševanju
 - e-poštno potrdilo stranki
 - sistem za zbiranje Google ocen
 - marketinške kampanje
@@ -89,7 +89,7 @@ Payload CMS zaenkrat ne uporabljamo. Stranka spletne strani ne ureja sama; za vs
 
 Interna ekipa / lastnik platforme. Upravlja stranke, podjetja, storitve, zahtevke, plačila, kampanje in nastavitve.
 
-**Super Admin ne vidi povpraševanj, SMS-ov, ocen in CRM kontaktov naročnikov.** To so podatki strank naših strank in pripadajo obrtniku. Super Admin vidi samo agregatne števce (koliko povpraševanj, koliko SMS-ov, koliko ocen), da lahko preveri, ali sistem pri stranki deluje — nikoli imen, telefonskih številk ali vsebine sporočil.
+**Super Admin ne vidi povpraševanj, ocen in CRM kontaktov naročnikov.** To so podatki strank naših strank in pripadajo obrtniku. Super Admin vidi samo agregatne števce (koliko povpraševanj, koliko ocen), da lahko preveri, ali sistem pri stranki deluje — nikoli imen, telefonskih številk ali vsebine sporočil.
 
 Izjema so povpraševanja, oddana na obrtio.si (brezplačni posveti) — ta pripadajo Obrtiu in jih Super Admin vidi v celoti.
 
@@ -101,14 +101,13 @@ Obrtnik oziroma podjetje. Vidi samo svoje podatke.
 
 Vsi glavni zapisi morajo imeti `company_id`. Client User nikoli ne sme videti podatkov drugih podjetij.
 
-Super Admin vidi vse, kar zadeva poslovanje s stranko (podjetje, storitve, plačila, zahtevki, podpora), ne pa podatkov, ki jih je stranka pridobila prek platforme (povpraševanja, SMS-i, ocene, CRM kontakti). Za te ima na voljo samo števce.
+Super Admin vidi vse, kar zadeva poslovanje s stranko (podjetje, storitve, plačila, zahtevki, podpora), ne pa podatkov, ki jih je stranka pridobila prek platforme (povpraševanja, ocene, CRM kontakti). Za te ima na voljo samo števce.
 
 ## Navigacija — Client Dashboard
 
 - Pregled
 - Povpraševanja
 - Stranke
-- SMS
 - Google ocene
 - Kampanje
 - Spletna stran
@@ -121,7 +120,6 @@ Super Admin vidi vse, kar zadeva poslovanje s stranko (podjetje, storitve, plač
 - Pregled
 - Stranke
 - Povpraševanja (samo posveti z obrtio.si)
-- SMS statistika (samo števci)
 - Google ocene (samo števci)
 - Kampanje
 - Zahtevki
@@ -137,14 +135,18 @@ Najprej zgraditi:
 2. Super Admin dodajanje strank
 3. Client dashboard overview
 4. Povpraševanja
-5. SMS obvestilo obrtniku
+5. E-poštno obvestilo obrtniku
 6. E-poštno potrdilo stranki
-7. Google review request SMS
+7. Prošnja za Google oceno po e-pošti
 8. Zahtevki za spremembe spletne strani
 9. Osnovni CRM za stranke
 10. Osnovna analitika
 
-Kasneje dodati AI dodatek, SMS kampanje, referral kampanje, billing, napredno analitiko, integracije in več uporabnikov na podjetje.
+Kasneje dodati AI dodatek, referral kampanje, billing, napredno analitiko, integracije in več uporabnikov na podjetje.
+
+## Obvestila
+
+Platforma ne pošilja SMS-ov. Vsa obvestila (obrtniku o novem povpraševanju, potrdilo stranki, prošnja za Google oceno) gredo po e-pošti prek Resenda. Glej `docs/notifications.md`.
 
 ## Ton komunikacije
 

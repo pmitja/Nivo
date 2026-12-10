@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Obrtio — sistem za obrtnike",
     short_name: "Obrtio",
     description:
-      "Spletna stran, povpraševanja, SMS obvestila in Google ocene za slovenske obrtnike.",
+      "Spletna stran, povpraševanja, e-poštna obvestila in Google ocene za slovenske obrtnike.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

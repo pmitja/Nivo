@@ -34,7 +34,7 @@ export function SiteFooter({ locale = "sl" }: { locale?: "sl" | "en" }) {
         </div>
         <FooterColumn
           title={english ? "Services" : "Storitve"}
-          links={english ? [["Contractor websites", "/en/services"], ["SMS alerts", "/en/services"], ["Google reviews", "/en/services"], ["All services", "/en/services"]] : [["Spletna stran za obrtnike", "/spletna-stran-za-obrtnike"], ["SMS sistem", "/storitve"], ["Google ocene", "/storitve"], ["Vse storitve", "/storitve"]]}
+          links={english ? [["Contractor websites", "/en/services"], ["Email alerts", "/en/services"], ["Google reviews", "/en/services"], ["All services", "/en/services"]] : [["Spletna stran za obrtnike", "/spletna-stran-za-obrtnike"], ["E-poštna obvestila", "/storitve"], ["Google ocene", "/storitve"], ["Vse storitve", "/storitve"]]}
         />
         <FooterColumn
           title={english ? "Company" : "Podjetje"}

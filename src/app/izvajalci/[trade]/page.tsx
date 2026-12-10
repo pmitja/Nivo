@@ -107,7 +107,7 @@ export default async function TradePage({ params }: { params: Promise<Params> })
 
       <CtaBand
         title={`Ste ${trade.singular} in vas še ni na seznamu?`}
-        text="Pridružite se sistemu Obrtio — dobite spletno stran, SMS obvestila in mesto v imeniku, kjer vas stranke same najdejo."
+        text="Pridružite se sistemu Obrtio — dobite spletno stran, e-poštna obvestila in mesto v imeniku, kjer vas stranke same najdejo."
       />
     </PageShell>
   );

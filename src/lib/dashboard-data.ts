@@ -15,7 +15,6 @@ import {
   reviewFeedbacks,
   reviewRequests,
   services,
-  smsMessages,
   supportTickets,
   users,
   websiteChangeRequests,
@@ -34,7 +33,6 @@ const last30Days = () => new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
 export async function getAdminOverview() {
   const [activeCompanies] = await db.select({ value: count() }).from(companies).where(eq(companies.status, "active"));
   const [newCompanies] = await db.select({ value: count() }).from(companies).where(gte(companies.createdAt, monthStart()));
-  const [allSms] = await db.select({ value: count() }).from(smsMessages);
   const [newLeads] = await db.select({ value: count() }).from(leads).where(eq(leads.status, "new"));
   const [newContactInquiries] = await db
     .select({ value: count() })
@@ -65,7 +63,6 @@ export async function getAdminOverview() {
     activeCompanies: activeCompanies.value,
     newCompanies: newCompanies.value,
     mrr: activeCompanies.value * 199,
-    allSms: allSms.value,
     newClientLeads: newLeads.value,
     newInquiries: newContactInquiries.value,
     openRequests: openRequests.value,
@@ -83,13 +80,9 @@ export type AdminCompanyActivity = Awaited<ReturnType<typeof getAdminCompanyActi
  * česa, kar pripada stranki.
  */
 export async function getAdminCompanyActivity() {
-  const [companyRows, leadRows, smsRows, requestRows, feedbackRows] = await Promise.all([
+  const [companyRows, leadRows, requestRows, feedbackRows] = await Promise.all([
     db.select({ id: companies.id, name: companies.name, status: companies.status }).from(companies).orderBy(companies.name),
     db.select({ companyId: leads.companyId, status: leads.status, value: count() }).from(leads).groupBy(leads.companyId, leads.status),
-    db
-      .select({ companyId: smsMessages.companyId, status: smsMessages.status, value: count() })
-      .from(smsMessages)
-      .groupBy(smsMessages.companyId, smsMessages.status),
     db.select({ companyId: reviewRequests.companyId, value: count() }).from(reviewRequests).groupBy(reviewRequests.companyId),
     db.select({ companyId: reviewFeedbacks.companyId, value: count() }).from(reviewFeedbacks).groupBy(reviewFeedbacks.companyId),
   ]);
@@ -105,9 +98,6 @@ export async function getAdminCompanyActivity() {
     status: company.status,
     leads: sumFor(leadRows, company.id),
     newLeads: sumFor(leadRows, company.id, (row) => row.status === "new"),
-    sms: sumFor(smsRows, company.id),
-    smsDelivered: sumFor(smsRows, company.id, (row) => row.status === "delivered"),
-    smsFailed: sumFor(smsRows, company.id, (row) => row.status === "failed"),
     reviewRequests: sumFor(requestRows, company.id),
     reviewFeedbacks: sumFor(feedbackRows, company.id),
   }));
@@ -172,7 +162,6 @@ export async function getClientOverview(companyId: string) {
     .select({ value: count() })
     .from(leads)
     .where(and(eq(leads.companyId, companyId), sql`${leads.status} in ('new', 'contacted', 'quote_sent')`));
-  const [smsCount] = await db.select({ value: count() }).from(smsMessages).where(eq(smsMessages.companyId, companyId));
   const [reviewCount] = await db.select({ value: count() }).from(reviewRequests).where(eq(reviewRequests.companyId, companyId));
   const [campaignCount] = await db
     .select({ value: count() })
@@ -198,7 +187,6 @@ export async function getClientOverview(companyId: string) {
   return {
     newLeads: newLeads.value,
     openLeads: openLeads.value,
-    smsCount: smsCount.value,
     reviewCount: reviewCount.value,
     campaignCount: campaignCount.value,
     visits: visits.value,
@@ -241,7 +229,7 @@ export async function getAdminCompanyProfile(companyId: string) {
     return null;
   }
 
-  // Povpraševanja, stranke, SMS-i in ocene pripadajo naročniku. Admin dobi
+  // Povpraševanja, stranke in ocene pripadajo naročniku. Admin dobi
   // samo števce; vsebine in osebnih podatkov njegovih strank ne vidi.
   const [
     companyUsers,
@@ -254,7 +242,6 @@ export async function getAdminCompanyProfile(companyId: string) {
     companyContactForms,
     [leadCount],
     [customerCount],
-    [smsCount],
     [reviewRequestCount],
     [reviewFeedbackCount],
   ] = await Promise.all([
@@ -273,7 +260,6 @@ export async function getAdminCompanyProfile(companyId: string) {
     db.select().from(contactForms).where(eq(contactForms.companyId, companyId)).limit(1),
     db.select({ value: count() }).from(leads).where(eq(leads.companyId, companyId)),
     db.select({ value: count() }).from(customers).where(eq(customers.companyId, companyId)),
-    db.select({ value: count() }).from(smsMessages).where(eq(smsMessages.companyId, companyId)),
     db.select({ value: count() }).from(reviewRequests).where(eq(reviewRequests.companyId, companyId)),
     db.select({ value: count() }).from(reviewFeedbacks).where(eq(reviewFeedbacks.companyId, companyId)),
   ]);
@@ -291,7 +277,6 @@ export async function getAdminCompanyProfile(companyId: string) {
     stats: {
       leads: leadCount.value,
       customers: customerCount.value,
-      sms: smsCount.value,
       reviewRequests: reviewRequestCount.value,
       reviewFeedbacks: reviewFeedbackCount.value,
       campaigns: companyCampaigns.length,
@@ -532,31 +517,6 @@ export async function getClientCustomerBoard(companyId: string) {
   });
 }
 
-export async function getClientSms(companyId: string) {
-  return db.select().from(smsMessages).where(eq(smsMessages.companyId, companyId)).orderBy(desc(smsMessages.createdAt));
-}
-
-export async function getClientSmsPage(companyId: string, page = 1, pageSize = 10) {
-  const safePage = Math.max(1, page);
-  const offset = (safePage - 1) * pageSize;
-  const [total] = await db.select({ value: count() }).from(smsMessages).where(eq(smsMessages.companyId, companyId));
-  const messages = await db
-    .select()
-    .from(smsMessages)
-    .where(eq(smsMessages.companyId, companyId))
-    .orderBy(desc(smsMessages.createdAt))
-    .limit(pageSize)
-    .offset(offset);
-
-  return {
-    messages,
-    total: total.value,
-    page: safePage,
-    pageSize,
-    pageCount: Math.max(1, Math.ceil(total.value / pageSize)),
-  };
-}
-
 export async function getClientReviewRequestsPage(companyId: string, page = 1, pageSize = 5) {
   const safePage = Math.max(1, page);
   const offset = (safePage - 1) * pageSize;
@@ -727,9 +687,8 @@ export async function getClientCompanyDocuments(companyId: string) {
 
 export async function getClientAnalyticsDetails(companyId: string) {
   const since = last30Days();
-  const [leadRows, smsRows, reviewRows] = await Promise.all([
+  const [leadRows, reviewRows] = await Promise.all([
     db.select().from(leads).where(and(eq(leads.companyId, companyId), gte(leads.createdAt, since))).orderBy(desc(leads.createdAt)),
-    db.select().from(smsMessages).where(and(eq(smsMessages.companyId, companyId), gte(smsMessages.createdAt, since))).orderBy(desc(smsMessages.createdAt)),
     db.select().from(reviewRequests).where(and(eq(reviewRequests.companyId, companyId), gte(reviewRequests.createdAt, since))).orderBy(desc(reviewRequests.createdAt)),
   ]);
 
@@ -741,12 +700,11 @@ export async function getClientAnalyticsDetails(companyId: string) {
       key,
       date,
       leads: leadRows.filter((lead) => lead.createdAt.toISOString().slice(0, 10) === key).length,
-      sms: smsRows.filter((sms) => sms.createdAt.toISOString().slice(0, 10) === key).length,
       reviews: reviewRows.filter((review) => review.createdAt.toISOString().slice(0, 10) === key).length,
     };
   });
 
-  return { days, leadRows, smsRows, reviewRows };
+  return { days, leadRows, reviewRows };
 }
 
 export async function getClientWebsiteRequestsPage(companyId: string, page = 1, pageSize = 5) {

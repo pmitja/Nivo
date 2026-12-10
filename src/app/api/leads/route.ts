@@ -2,11 +2,9 @@ import { and, eq, gte } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
-import { analyticsEvents, companies, contactForms, customers, leads, smsMessages } from "@/db/schema";
-import { sendLeadConfirmationEmail } from "@/lib/email";
+import { analyticsEvents, companies, contactForms, customers, leads } from "@/db/schema";
+import { sendContractorLeadEmail, sendLeadConfirmationEmail } from "@/lib/email";
 import { enforceRateLimits, getClientIdentifier, isSuspiciouslyFast } from "@/lib/form-spam-protection";
-import { contractorLeadSms, customerLeadConfirmationSms } from "@/lib/sms-copy";
-import { sendSms } from "@/lib/sms";
 import { isUploadableLeadAttachment, prepareLeadAttachment, uploadPreparedFile } from "@/lib/uploadthing";
 
 const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024;
@@ -42,6 +40,16 @@ export function allowedOrigin(request: Request) {
   }
 
   return null;
+}
+
+/** Osnovni URL aplikacije za povezavo v dashboard v obvestilu obrtniku. */
+function appBaseUrl(requestHeaders?: Headers) {
+  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.APP_URL;
+  if (configuredUrl) return configuredUrl.replace(/\/$/, "");
+
+  const host = requestHeaders?.get("host") ?? "localhost:3001";
+  const proto = requestHeaders?.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
 }
 
 export function corsHeaders(origin: string) {
@@ -221,36 +229,22 @@ export async function submitLead(
 
   const notifications: Promise<unknown>[] = [];
 
+  // Vsa obvestila gredo po e-pošti, SMS-ov ne pošiljamo.
   // Med dopustom oziroma zapolnjeno kapaciteto povpraševanje shranimo,
-  // ne ustvarimo pa nobenega SMS sporočila.
+  // obrtniku pa obvestila ne pošljemo.
   if (company.acceptingLeads) {
-    const contractorMessage = contractorLeadSms(data.name, data.location, data.service);
-    const customerMessage = customerLeadConfirmationSms(company.name, company.country);
-    const [contractorSms, customerSms] = await db
-      .insert(smsMessages)
-      .values([
-        {
-          companyId: company.id,
-          customerId: customer.id,
-          leadId: lead.id,
-          phone: company.phone,
-          message: contractorMessage,
-          type: "contractor_new_lead",
-        },
-        {
-          companyId: company.id,
-          customerId: customer.id,
-          leadId: lead.id,
-          phone: data.phone,
-          message: customerMessage,
-          type: "customer_auto_reply",
-        },
-      ])
-      .returning();
-
     notifications.push(
-      sendSms(contractorSms.id, company.phone, contractorMessage),
-      sendSms(customerSms.id, data.phone, customerMessage),
+      sendContractorLeadEmail({
+        companyEmail: company.email,
+        companyName: company.name,
+        customerName: data.name,
+        customerPhone: data.phone,
+        customerEmail: data.email || null,
+        location: data.location || null,
+        service: data.service,
+        message: data.message,
+        dashboardUrl: `${appBaseUrl(requestHeaders)}/dashboard/povprasevanja`,
+      }),
     );
   }
 

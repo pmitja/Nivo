@@ -5,7 +5,7 @@ const link = (path: string) => `${SITE_URL}${path}`;
 export function llmsText(): string {
   return `# Obrtio
 
-> Obrtio je slovenska SaaS platforma za obrtnike in lokalna izvajalska podjetja. Pripravimo profesionalno spletno stran in sistem za povpraševanja, SMS obvestila, Google ocene, kampanje in pregled strank.
+> Obrtio je slovenska SaaS platforma za obrtnike in lokalna izvajalska podjetja. Pripravimo profesionalno spletno stran in sistem za povpraševanja, e-poštna obvestila, Google ocene, kampanje in pregled strank.
 
 Obrtio je namenjen krovcem, električarjem, vodovodarjem, HVAC podjetjem, gradbincem, fasaderjem, solarnim monterjem in drugim lokalnim izvajalcem v Sloveniji.
 
@@ -55,7 +55,7 @@ Paket vključuje:
 - pripravo vsebine ter popolno skrb ekipe Obrtio
 - gostovanje in tehnično vzdrževanje
 - kontaktne obrazce za povpraševanja
-- SMS obvestilo izvajalcu ob novem povpraševanju
+- E-poštno obvestilo izvajalcu ob novem povpraševanju
 - e-poštno potrdilo stranki
 - sistem za zbiranje Google ocen
 - marketinške in referral kampanje
@@ -80,7 +80,7 @@ AI dodatek je označen kot »Pride kmalu«. Predvidene funkcije vključujejo či
 ## Postopek
 
 1. Brezplačen 20-minutni posvet o podjetju, panogi in ciljih.
-2. Ekipa Obrtio praviloma v 7–10 dneh pripravi spletno stran, obrazce, SMS obvestila in zbiranje ocen.
+2. Ekipa Obrtio praviloma v 7–10 dneh pripravi spletno stran, obrazce, e-poštna obvestila in zbiranje ocen.
 3. Izvajalec prejema povpraševanja in upravlja rezultate v svojem uporabniškem pregledu.
 
 ## Relevantne strani

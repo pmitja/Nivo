@@ -65,8 +65,8 @@ export const features = [
   },
   {
     icon: "✉",
-    title: "SMS obvestila",
-    desc: "Ko nekdo odda povpraševanje, takoj prejmete SMS. Brez preverjanja e-pošte, brez zamud.",
+    title: "E-poštna obvestila",
+    desc: "Ko nekdo odda povpraševanje, takoj prejmete e-poštno obvestilo z vsemi podatki stranke.",
   },
   {
     icon: "↺",
@@ -106,7 +106,7 @@ export const features = [
 ];
 
 export const smsBullets = [
-  "SMS obrtniku ob vsakem novem povpraševanju",
+  "E-poštno obvestilo obrtniku ob vsakem novem povpraševanju",
   "E-poštno potrdilo stranki",
   "Manj zamujenih kontaktov",
   "Hitrejši odziv kot konkurenca",
@@ -156,19 +156,19 @@ export const steps = [
   {
     num: "2",
     title: "Postavimo sistem",
-    desc: "Pripravimo spletno stran, obrazce, SMS obvestila, Google review link in osnovni CRM.",
+    desc: "Pripravimo spletno stran, obrazce, e-poštna obvestila, Google review link in osnovni CRM.",
   },
   {
     num: "3",
     title: "Začnete prejemati povpraševanja",
-    desc: "Sistem začne delovati. Vi dobite SMS obvestila, stranke e-poštna potrdila, vse pa je na enem mestu.",
+    desc: "Sistem začne delovati. Vi dobite e-poštna obvestila, stranke e-poštna potrdila, vse pa je na enem mestu.",
   },
 ];
 
 export const compareOld = [
   "Stranka odda obrazec",
   "Vi morda vidite e-pošto",
-  "Ni SMS obvestila",
+  "Ni takojšnjega obvestila",
   "Ni zbiranja ocen",
   "Ni pregleda strank",
   "Ni kampanj",
@@ -177,7 +177,7 @@ export const compareOld = [
 
 export const compareNew = [
   "Stranka odda povpraševanje",
-  "Takoj prejmete SMS",
+  "Takoj prejmete obvestilo",
   "Stranka dobi e-poštno potrdilo",
   "Povpraševanje se shrani",
   "Lahko pošljete kampanje",
@@ -188,7 +188,7 @@ export const compareNew = [
 export const planFeaturesLanding = [
   "Profesionalna spletna stran",
   "Kontaktni obrazci",
-  "SMS obvestila",
+  "E-poštna obvestila",
   "E-poštna potrdila strankam",
   "Pregled povpraševanj",
   "Google review sistem",
@@ -242,7 +242,7 @@ export const faqsLanding = [
   },
   {
     q: "Kaj se zgodi, ko nekdo pošlje povpraševanje?",
-    a: "Vi prejmete SMS obvestilo, stranka prejme e-poštno potrdilo, povpraševanje pa se shrani v sistem.",
+    a: "Vi prejmete e-poštno obvestilo, stranka prejme potrdilo, povpraševanje pa se shrani v sistem.",
   },
   {
     q: "Za koga je to primerno?",
@@ -259,7 +259,7 @@ export const includedServices = [
   { title: "Gostovanje", desc: "Hitro in zanesljivo gostovanje — brez vaših skrbi." },
   { title: "Popolna skrb za spletno stran", desc: "Vsebino, posodobitve in tehnične podrobnosti uredimo mi." },
   { title: "Kontaktni obrazci", desc: "Povpraševanja prihajajo naravnost do vas." },
-  { title: "SMS obvestila", desc: "Takoj veste za vsako novo povpraševanje." },
+  { title: "E-poštna obvestila", desc: "Takoj veste za vsako novo povpraševanje." },
   { title: "E-poštno potrdilo", desc: "Stranka po oddaji povpraševanja takoj prejme potrdilo po e-pošti." },
   { title: "Sistem za zbiranje ocen", desc: "Samodejne prošnje za oceno zadovoljnim strankam." },
   { title: "Marketinške kampanje", desc: "Akcije obstoječim strankam z enim klikom." },
@@ -318,7 +318,7 @@ export const processSteps = [
     num: "2",
     time: "7–10 dni",
     title: "Postavimo sistem",
-    desc: "Izdelamo spletno stran, nastavimo SMS, obrazce, zbiranje ocen in kampanje. Vse namesto vas.",
+    desc: "Izdelamo spletno stran, nastavimo obvestila, obrazce, zbiranje ocen in kampanje. Vse namesto vas.",
   },
   {
     num: "3",
@@ -331,13 +331,13 @@ export const processSteps = [
 export const flow = [
   { icon: "✎", step: "01", title: "Stranka odda obrazec", desc: "Na vaši novi spletni strani, v nekaj klikih." },
   { icon: "✉", step: "02", title: "Stranka prejme e-pošto", desc: "Potrdilo, da je bilo povpraševanje uspešno poslano." },
-  { icon: "🔔", step: "03", title: "Vi prejmete SMS", desc: "Z imenom in ključnimi podatki stranke." },
+  { icon: "🔔", step: "03", title: "Vi prejmete obvestilo", desc: "Z imenom in ključnimi podatki stranke." },
   { icon: "✓", step: "04", title: "Vi prevzamete posel", desc: "Pokličete nazaj, ko vam ustreza." },
 ];
 
 export const setup = [
   "Spletna stran do 5 podstrani",
-  "SMS sistem in obrazci",
+  "Obvestila in obrazci",
   "Zbiranje Google ocen",
   "Marketinške kampanje",
   "Gostovanje in vzdrževanje",
@@ -359,7 +359,7 @@ export const pricePlanFeatures = [
   "Gostovanje",
   "Popolna skrb za spletno stran",
   "Kontaktni obrazci",
-  "SMS sistem",
+  "E-poštna obvestila",
   "E-poštna potrdila",
   "Sistem za ocene",
   "Marketinške kampanje",
@@ -380,7 +380,7 @@ export const priceFaqs = [
   { q: "Ali so kakšni začetni stroški?", a: "Ne. Plačate 99 € mesečno ali 950 € za 12 mesecev. Postavitev sistema je vključena." },
   {
     q: "Kaj je vključeno v ceno?",
-    a: "Spletna stran, popolna skrb zanjo, gostovanje, SMS obvestila obrtniku, e-poštna potrdila strankam, kontaktni obrazci, marketinške kampanje, zbiranje Google ocen, analitika in podpora.",
+    a: "Spletna stran, popolna skrb zanjo, gostovanje, e-poštna obvestila obrtniku, e-poštna potrdila strankam, kontaktni obrazci, marketinške kampanje, zbiranje Google ocen, analitika in podpora.",
   },
   { q: "Kaj se zgodi, če prekličem?", a: "Sistem se deaktivira in spletna stran se odstrani. Brez skritih stroškov." },
   { q: "Ali lahko dodam storitve kasneje?", a: "Seveda. SEO optimizacijo, Google profil ali oglase dodate kadarkoli. AI pomočnik pride kmalu." },
@@ -389,11 +389,11 @@ export const priceFaqs = [
 export const roofers = {
   pains: ["Zamujeni klici z višine", "Sezonska konica", "Počasni odgovori", "Premalo ocen", "Zastarela stran"],
   benefits: [
-    { icon: "✉", title: "Takojšnja obvestila", desc: "Vi prejmete SMS, stranka pa e-poštno potrdilo — tudi ko ste na strehi." },
+    { icon: "✉", title: "Takojšnja obvestila", desc: "Vi prejmete e-poštno obvestilo, stranka pa potrdilo — tudi ko ste na strehi." },
     { icon: "◳", title: "Galerija vaših streh", desc: "Pokažite končane projekte. Slike streh prodajo bolje kot besede." },
     { icon: "◎", title: "Najdejo vas lokalno", desc: "Optimizirano za »krovec + vaš kraj«. Vidnost na Googlu in Zemljevidu." },
     { icon: "★", title: "Več Google ocen", desc: "Samodejne prošnje zadovoljnim strankam. Zaupanje, ki prinaša posel." },
-    { icon: "▦", title: "Vse na enem mestu", desc: "Obrazci, klici in SMS — pregledno, nič izgubljenega." },
+    { icon: "▦", title: "Vse na enem mestu", desc: "Obrazci, klici in e-pošta — pregledno, nič izgubljenega." },
     { icon: "◷", title: "Hitra mobilna stran", desc: "7 od 10 strank vas išče s telefona. Stran se naloži v hipu." },
   ],
   siteBullets: ["Do 5 podstrani", "Galerija projektov", "Obrazec za hitro ponudbo", "Mobilno optimizirano"],
@@ -402,7 +402,7 @@ export const roofers = {
     { text: "Stara stran ni prinašala nič. Zdaj me najdejo na Googlu in dobivam ponudbe vsak teden.", name: "Tomaž R.", meta: "Krovec · Štajerska" },
     { text: "Najboljša investicija za 99 € na mesec. Več ocen, več strank, manj skrbi.", name: "Andrej K.", meta: "Krovstvo · Ljubljana" },
   ],
-  planMini: ["Spletna stran", "SMS sistem", "Google ocene", "Kampanje", "Gostovanje", "Podpora"],
+  planMini: ["Spletna stran", "E-poštna obvestila", "Google ocene", "Kampanje", "Gostovanje", "Podpora"],
   otherTrades: [
     "Električarji",
     "Vodovodarji",
@@ -418,7 +418,7 @@ export const english = {
   trades: ["Roofers", "Electricians", "Plumbers", "HVAC", "Landscapers", "Solar installers", "General contractors", "Remodelers"],
   solutions: [
     { icon: "◷", title: "Website", desc: "A clean, fast website built around your services and location." },
-    { icon: "✉", title: "SMS alerts", desc: "You get an instant text whenever a new inquiry comes in." },
+    { icon: "✉", title: "Email alerts", desc: "You get an instant email whenever a new inquiry comes in." },
     { icon: "↺", title: "Email confirmations", desc: "Customers get an email confirming their inquiry was received." },
     { icon: "★", title: "Google reviews", desc: "Ask happy customers for reviews with less awkward follow-up." },
     { icon: "⚡", title: "Campaigns", desc: "One-click promos to past customers." },
@@ -428,7 +428,7 @@ export const english = {
   ],
   steps: [
     { num: "1", time: "20 min", title: "Free call", desc: "We learn about your business, your trade, and your goals." },
-    { num: "2", time: "7–10 days", title: "We build your system", desc: "We set it all up for you — website, SMS, reviews, campaigns." },
+    { num: "2", time: "7–10 days", title: "We build your system", desc: "We set it all up for you — website, alerts, reviews, campaigns." },
     { num: "3", time: "Ongoing", title: "You get more leads", desc: "Leads land in your pocket and reviews start rolling in." },
   ],
   addons: [

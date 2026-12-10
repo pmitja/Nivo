@@ -20,20 +20,10 @@ export const customerStatusLabels = {
   inactive: "Inactive",
 } as const;
 
-export const smsTypeLabels = {
-  contractor_new_lead: "New inquiry",
-  customer_auto_reply: "Automatic reply",
-  google_review_request: "Google review",
-  campaign_sms: "Campaign",
-  test_sms: "Test",
-} as const;
-
-export const smsStatusLabels = {
+export const reviewRequestStatusLabels = {
   pending: "Pending",
   sent: "Sent",
-  delivered: "Delivered",
   failed: "Failed",
-  blocked: "Opted out",
 } as const;
 
 export const websiteRequestStatusLabels = {

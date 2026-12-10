@@ -30,7 +30,6 @@ Zgraditi prvo verzijo platforme, katere jedro so spletne strani, prilagodljivi k
 - pregled
 - povpraševanja
 - stranke / CRM
-- SMS log
 - Google ocene
 - spletna stran zahtevki
 - nastavitve
@@ -51,7 +50,7 @@ Povpraševanja se ustvarijo samo prek obrazcev na spletnih straneh strank. Dashb
 
 - Google review link
 - gumb za pošiljanje zahteve
-- SMS za oceno
+- prošnja za oceno po e-pošti
 - review request log
 
 ## Faza 6 — Website change requests
@@ -66,15 +65,13 @@ Povpraševanja se ustvarijo samo prek obrazcev na spletnih straneh strank. Dashb
 
 - št. obiskov strani, če je na voljo
 - št. povpraševanj
-- št. SMS-ov
 - št. review zahtev
 - trend zadnjih 30 dni
 
 ## Kasneje
 
 - AI dodatek
-- SMS obvestilo obrtniku in e-poštno potrdilo stranki
-- SMS kampanje
+- e-poštno obvestilo obrtniku in e-poštno potrdilo stranki
 - referral kampanje
 - kampanje
 - billing

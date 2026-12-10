@@ -12,7 +12,7 @@ import { roofers } from "@/lib/site-data";
 export const metadata = createMetadata({
   title: "Spletna stran za krovce od 99 € na mesec",
   description:
-    "Profesionalna spletna stran za krovce z obrazcem za povpraševanja, SMS obvestili, Google ocenami in popolnim vzdrževanjem.",
+    "Profesionalna spletna stran za krovce z obrazcem za povpraševanja, e-poštnimi obvestili, Google ocenami in popolnim vzdrževanjem.",
   path: "/spletna-stran-za-krovce",
   keywords: [
     "spletna stran za krovce",
@@ -38,7 +38,7 @@ export default function RoofersPage() {
               Spletna stran za krovce, ki <span className="rounded-[14px] bg-[#E7E1FE] px-2.5 text-[#5A48D6] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">polni vaš koledar</span>
             </h1>
             <p className="mt-5 max-w-[490px] text-[18.5px] leading-[1.55] text-[#54515E]">
-              Profesionalna stran, SMS obvestila za vas, e-poštna potrdila za stranke in več Google ocen — da vas najdejo lastniki streh v vaši okolici.
+              Profesionalna stran, e-poštna obvestila za vas in potrdila za stranke ter več Google ocen — da vas najdejo lastniki streh v vaši okolici.
             </p>
             <p className="mt-2.5 text-[18.5px] font-semibold leading-[1.5]">
               Vse za samo <span className="text-[#6A5AE0]">99 € na mesec.</span>
@@ -144,7 +144,7 @@ export default function RoofersPage() {
               <span className="text-[60px] font-extrabold leading-none tracking-[-.03em]">99 €</span>
               <span className="text-lg opacity-85">/ mesec</span>
             </div>
-            <p className="mt-3 max-w-[380px] text-base text-white/85">Spletna stran, SMS sistem, Google ocene in kampanje — vse vključeno. Brez vezave.</p>
+            <p className="mt-3 max-w-[380px] text-base text-white/85">Spletna stran, e-poštna obvestila, Google ocene in kampanje — vse vključeno. Brez vezave.</p>
             <Button asChild variant="inverse" className="mt-6 text-[#4B3BC9]">
               <Link href="/kontakt">Začni danes →</Link>
             </Button>

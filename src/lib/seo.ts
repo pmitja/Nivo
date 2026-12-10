@@ -10,7 +10,7 @@ export const CONTACT_PHONE =
   process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "031 285 143";
 export const CONTACT_PHONE_HREF = CONTACT_PHONE.replace(/\s+/g, "");
 export const DEFAULT_DESCRIPTION =
-  "Spletna stran in sistem za obrtnike: povpraševanja, SMS obvestila, Google ocene, kampanje in pregled strank na enem mestu.";
+  "Spletna stran in sistem za obrtnike: povpraševanja, e-poštna obvestila, Google ocene, kampanje in pregled strank na enem mestu.";
 export const OG_IMAGE = `${SITE_URL}/opengraph-image.png`;
 export const OG_IMAGE_ALT = "Obrtio — več povpraševanj za obrtnike";
 

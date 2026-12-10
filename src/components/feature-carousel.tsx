@@ -29,8 +29,8 @@ const featureMedia: Record<string, FeatureMedia> = {
     icon: Globe2,
     image: "/features/website.webp",
   },
-  "SMS obvestila": {
-    alt: "Telefon s slogom sporočil in modro-sivimi pogovornimi oblački za SMS obvestila.",
+  "E-poštna obvestila": {
+    alt: "Telefon s slogom sporočil in modro-sivimi pogovornimi oblački za obvestila.",
     icon: Mail,
     image: "/features/sms.webp",
   },

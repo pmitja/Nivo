@@ -51,7 +51,7 @@ function FloatingLead({ roofers, locale }: { roofers?: boolean; locale: "sl" | "
         </div>
       </div>
       <div className="mt-2.5 rounded-[9px] bg-[#F8F7FB] px-2.5 py-2 text-[12.5px] leading-[1.4] text-[#54515E]">
-        {roofers ? "Streha 120 m² · Domžale" : locale === "en" ? "Mark needs a new exterior finish. SMS sent instantly." : "Marko išče izvajalca za fasado. SMS poslan takoj."}
+        {roofers ? "Streha 120 m² · Domžale" : locale === "en" ? "Mark needs a new exterior finish. Alert sent instantly." : "Marko išče izvajalca za fasado. Obvestilo poslano takoj."}
       </div>
     </div>
   );

@@ -38,20 +38,10 @@ export const customerStatusLabels = {
   inactive: "Neaktiven",
 } as const;
 
-export const smsTypeLabels = {
-  contractor_new_lead: "Novo povpraševanje",
-  customer_auto_reply: "Avtomatski odgovor",
-  google_review_request: "Google ocena",
-  campaign_sms: "Akcija",
-  test_sms: "Test",
-} as const;
-
-export const smsStatusLabels = {
+export const reviewRequestStatusLabels = {
   pending: "V čakanju",
   sent: "Poslano",
-  delivered: "Dostavljeno",
   failed: "Napaka",
-  blocked: "Odjavljen",
 } as const;
 
 export const websiteRequestStatusLabels = {
