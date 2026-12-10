@@ -131,58 +131,60 @@ export type LeadConfirmation = {
 export function leadConfirmationEmail(lead: LeadConfirmation) {
   const firstName = lead.customerName.trim().split(/\s+/)[0];
   const isPaused = Boolean(lead.pauseReason);
+  const company = `<strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong>`;
+  const service = `<strong style="color:${INK};">${escapeHtml(lead.service)}</strong>`;
   const availabilityMessage = lead.pauseReason === "capacity"
-    ? `<strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> is currently fully booked. Your inquiry about <strong style="color:${INK};">${escapeHtml(lead.service)}</strong> has been saved and will be reviewed when they are accepting new work again.`
-    : `<strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> is currently away. Your inquiry about <strong style="color:${INK};">${escapeHtml(lead.service)}</strong> has been saved and will be reviewed when they return.`;
+    ? `Izvajalec ${company} ima trenutno polno zasedene termine. Vaše povpraševanje za storitev ${service} smo shranili in ga bodo pregledali, ko bodo znova sprejemali nova dela.`
+    : `Izvajalec ${company} je trenutno odsoten. Vaše povpraševanje za storitev ${service} smo shranili in ga bodo pregledali takoj po vrnitvi.`;
   const rows = [
-    detailRow("Service", lead.service),
-    detailRow("Contractor", lead.companyName),
-    detailRow("Phone", lead.companyPhone),
-    detailRow("Email", lead.companyEmail),
+    detailRow("Storitev", lead.service),
+    detailRow("Izvajalec", lead.companyName),
+    detailRow("Telefon", lead.companyPhone),
+    detailRow("E-pošta", lead.companyEmail),
   ].join("");
 
   const html = layout({
     preheader: isPaused
-      ? `${lead.companyName} is not accepting new inquiries right now, but your message has been saved.`
-      : `${lead.companyName} received your inquiry about ${lead.service}.`,
+      ? `Izvajalec ${lead.companyName} trenutno ne sprejema novih povpraševanj, vaše sporočilo pa smo shranili.`
+      : `Izvajalec ${lead.companyName} je prejel vaše povpraševanje za storitev ${lead.service}.`,
     body: `
-<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">${isPaused ? "Inquiry saved" : "Inquiry received"}</div>
-<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Thanks, ${escapeHtml(firstName)}!</h1>
-<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">${isPaused ? availabilityMessage : `<strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> received your inquiry about <strong style="color:${INK};">${escapeHtml(lead.service)}</strong> and will get back to you as soon as possible.`}</p>
-<div style="margin-top:26px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${FAINT};">Your contractor</div>
+<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">${isPaused ? "Povpraševanje shranjeno" : "Povpraševanje prejeto"}</div>
+<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Hvala, ${escapeHtml(firstName)}!</h1>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">${isPaused ? availabilityMessage : `Izvajalec ${company} je prejel vaše povpraševanje za storitev ${service} in se vam bo oglasil v najkrajšem možnem času.`}</p>
+<div style="margin-top:26px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${FAINT};">Vaš izvajalec</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px;border:1px solid ${BORDER};border-radius:14px;border-collapse:separate;overflow:hidden;">
 ${rows}
 </table>
-${isPaused ? "" : ctaButton(`tel:${lead.companyPhone.replace(/\s+/g, "")}`, `Call ${lead.companyName}`)}
-<p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">To add or correct anything, reply to this email. Your reply goes directly to ${escapeHtml(lead.companyName)}.</p>
-<p style="margin:20px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Best regards,<br><strong style="color:${INK};">The Obrtio team</strong></p>
+${isPaused ? "" : ctaButton(`tel:${lead.companyPhone.replace(/\s+/g, "")}`, `Pokliči ${lead.companyName}`)}
+<p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Če želite kaj dodati ali popraviti, odgovorite na to sporočilo. Vaš odgovor gre neposredno izvajalcu ${escapeHtml(lead.companyName)}.</p>
+<p style="margin:20px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Lep pozdrav,<br><strong style="color:${INK};">ekipa Obrtio</strong></p>
 `,
   });
 
   const statusText = lead.pauseReason === "capacity"
-    ? `${lead.companyName} is currently fully booked. Your inquiry about ${lead.service} has been saved.`
-    : `${lead.companyName} is currently away. Your inquiry about ${lead.service} has been saved.`;
+    ? `Izvajalec ${lead.companyName} ima trenutno polno zasedene termine. Vaše povpraševanje za storitev ${lead.service} smo shranili.`
+    : `Izvajalec ${lead.companyName} je trenutno odsoten. Vaše povpraševanje za storitev ${lead.service} smo shranili.`;
 
   const text = [
-    `Hi ${firstName},`,
+    `Pozdravljeni ${firstName},`,
     "",
-    isPaused ? statusText : `${lead.companyName} received your inquiry about ${lead.service} and will get back to you as soon as possible.`,
+    isPaused ? statusText : `Izvajalec ${lead.companyName} je prejel vaše povpraševanje za storitev ${lead.service} in se vam bo oglasil v najkrajšem možnem času.`,
     "",
-    "Your contractor:",
+    "Vaš izvajalec:",
     `${lead.companyName}`,
-    `Phone: ${lead.companyPhone}`,
-    `Email: ${lead.companyEmail}`,
+    `Telefon: ${lead.companyPhone}`,
+    `E-pošta: ${lead.companyEmail}`,
     "",
-    `To add anything, reply to this message. Your reply goes directly to ${lead.companyName}.`,
+    `Če želite kaj dodati, odgovorite na to sporočilo. Vaš odgovor gre neposredno izvajalcu ${lead.companyName}.`,
     "",
-    "Best regards,",
-    "The Obrtio team",
+    "Lep pozdrav,",
+    "ekipa Obrtio",
   ].join("\n");
 
   return {
     subject: isPaused
-      ? `Your inquiry about ${lead.service} has been saved`
-      : `We received your inquiry about ${lead.service}`,
+      ? `Vaše povpraševanje za storitev ${lead.service} je shranjeno`
+      : `Prejeli smo vaše povpraševanje za storitev ${lead.service}`,
     html,
     text,
   };
@@ -276,44 +278,44 @@ export type ContractorLeadNotification = {
 /** Obvestilo obrtniku o novem povprasevanju. Nadomesti nekdanji SMS obrtniku. */
 export function contractorLeadNotificationEmail(lead: ContractorLeadNotification) {
   const rows = [
-    detailRow("Name", lead.customerName),
-    detailRow("Phone", lead.customerPhone),
-    lead.customerEmail ? detailRow("Email", lead.customerEmail) : "",
-    lead.location ? detailRow("Location", lead.location) : "",
-    detailRow("Service", lead.service),
-    lead.message?.trim() ? detailRow("Message", lead.message, { multiline: true }) : "",
+    detailRow("Ime", lead.customerName),
+    detailRow("Telefon", lead.customerPhone),
+    lead.customerEmail ? detailRow("E-pošta", lead.customerEmail) : "",
+    lead.location ? detailRow("Lokacija", lead.location) : "",
+    detailRow("Storitev", lead.service),
+    lead.message?.trim() ? detailRow("Sporočilo", lead.message, { multiline: true }) : "",
   ].join("");
 
   const html = layout({
     preheader: `${lead.customerName} · ${lead.service}${lead.location ? ` · ${lead.location}` : ""}`,
     body: `
-<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">New inquiry</div>
-<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">${escapeHtml(lead.customerName)} sent an inquiry</h1>
-<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">A new inquiry for <strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> arrived through your website form.</p>
+<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Novo povpraševanje</div>
+<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Novo povpraševanje: ${escapeHtml(lead.customerName)}</h1>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Prek obrazca na vaši spletni strani je za <strong style="color:${INK};">${escapeHtml(lead.companyName)}</strong> prispelo novo povpraševanje.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;border:1px solid ${BORDER};border-radius:14px;border-collapse:separate;overflow:hidden;">
 ${rows}
 </table>
-${ctaButton(lead.dashboardUrl, "Open in Obrtio")}
-${lead.customerEmail ? `<p style="margin:14px 0 0;font-size:13px;color:${FAINT};">Replying to this email goes directly to the customer.</p>` : ""}
+${ctaButton(lead.dashboardUrl, "Odpri v Obrtiu")}
+${lead.customerEmail ? `<p style="margin:14px 0 0;font-size:13px;color:${FAINT};">Odgovor na to sporočilo gre neposredno stranki.</p>` : ""}
 `,
   });
 
   const text = [
-    `New inquiry for ${lead.companyName}`,
+    `Novo povpraševanje za ${lead.companyName}`,
     "",
-    `Name: ${lead.customerName}`,
-    `Phone: ${lead.customerPhone}`,
-    lead.customerEmail ? `Email: ${lead.customerEmail}` : "",
-    lead.location ? `Location: ${lead.location}` : "",
-    `Service: ${lead.service}`,
-    lead.message?.trim() ? `Message: ${lead.message}` : "",
+    `Ime: ${lead.customerName}`,
+    `Telefon: ${lead.customerPhone}`,
+    lead.customerEmail ? `E-pošta: ${lead.customerEmail}` : "",
+    lead.location ? `Lokacija: ${lead.location}` : "",
+    `Storitev: ${lead.service}`,
+    lead.message?.trim() ? `Sporočilo: ${lead.message}` : "",
     "",
-    `Open in Obrtio: ${lead.dashboardUrl}`,
+    `Odpri v Obrtiu: ${lead.dashboardUrl}`,
   ]
     .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
     .join("\n");
 
-  return { subject: `New inquiry: ${lead.customerName} (${lead.service})`, html, text };
+  return { subject: `Novo povpraševanje: ${lead.customerName} (${lead.service})`, html, text };
 }
 
 export type ReviewRequest = {
@@ -327,26 +329,26 @@ export function reviewRequestEmail(request: ReviewRequest) {
   const firstName = request.customerName.trim().split(/\s+/)[0];
 
   const html = layout({
-    preheader: `How was your experience with ${request.companyName}?`,
+    preheader: `Kako ste bili zadovoljni z izvajalcem ${request.companyName}?`,
     body: `
-<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Thank you</div>
-<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Thanks for choosing ${escapeHtml(request.companyName)}, ${escapeHtml(firstName)}!</h1>
-<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">We hope you are happy with the work. A short review takes less than a minute and helps us a lot.</p>
-${ctaButton(request.reviewUrl, "Leave a review")}
-<p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Best regards,<br><strong style="color:${INK};">${escapeHtml(request.companyName)}</strong></p>
+<div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Hvala</div>
+<h1 style="margin:12px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.5px;color:${INK};line-height:1.2;">Hvala, ker ste izbrali ${escapeHtml(request.companyName)}, ${escapeHtml(firstName)}!</h1>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Upamo, da ste z opravljenim delom zadovoljni. Kratka ocena vam vzame manj kot minuto, nam pa zelo pomaga.</p>
+${ctaButton(request.reviewUrl, "Oddaj oceno")}
+<p style="margin:28px 0 0;font-size:15px;line-height:1.6;color:${MUTED};">Lep pozdrav,<br><strong style="color:${INK};">${escapeHtml(request.companyName)}</strong></p>
 `,
   });
 
   const text = [
-    `Hi ${firstName},`,
+    `Pozdravljeni ${firstName},`,
     "",
-    `thanks for choosing ${request.companyName}. We hope you are happy with the work.`,
-    "A short review takes less than a minute and helps us a lot:",
+    `hvala, ker ste izbrali ${request.companyName}. Upamo, da ste z opravljenim delom zadovoljni.`,
+    "Kratka ocena vam vzame manj kot minuto, nam pa zelo pomaga:",
     request.reviewUrl,
     "",
-    "Best regards,",
+    "Lep pozdrav,",
     request.companyName,
   ].join("\n");
 
-  return { subject: `How was your experience with ${request.companyName}?`, html, text };
+  return { subject: `Kako ste bili zadovoljni z izvajalcem ${request.companyName}?`, html, text };
 }
