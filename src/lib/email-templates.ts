@@ -15,7 +15,10 @@ export function escapeHtml(value: string) {
     .replaceAll("'", "&#039;");
 }
 
-function layout({ preheader, body }: { preheader: string; body: string }) {
+const DEFAULT_FOOTER_REASON = "To sporočilo ste prejeli, ker je bil oddan obrazec na spletni strani obrtio.si.";
+
+/** `reason` pove prejemniku, zakaj je dobil sporočilo. Privzeto velja za obrazce na obrtio.si. */
+function layout({ preheader, body, reason = DEFAULT_FOOTER_REASON }: { preheader: string; body: string; reason?: string }) {
   return `<!DOCTYPE html>
 <html lang="sl">
 <head>
@@ -44,7 +47,7 @@ ${body}
 
 <tr><td style="padding:22px 8px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.6;color:${FAINT};">
 Obrtio — Vi opravljate delo. Mi poskrbimo za stranke.<br>
-To sporočilo ste prejeli, ker je bil oddan obrazec na spletni strani obrtio.si.
+${escapeHtml(reason)}
 </td></tr>
 
 </table>
@@ -144,6 +147,7 @@ export function leadConfirmationEmail(lead: LeadConfirmation) {
   ].join("");
 
   const html = layout({
+    reason: `To sporočilo ste prejeli, ker ste oddali povpraševanje na spletni strani izvajalca ${lead.companyName}.`,
     preheader: isPaused
       ? `Izvajalec ${lead.companyName} trenutno ne sprejema novih povpraševanj, vaše sporočilo pa smo shranili.`
       : `Izvajalec ${lead.companyName} je prejel vaše povpraševanje za storitev ${lead.service}.`,
@@ -287,6 +291,7 @@ export function contractorLeadNotificationEmail(lead: ContractorLeadNotification
   ].join("");
 
   const html = layout({
+    reason: "To sporočilo ste prejeli, ker je bilo prek obrazca na vaši spletni strani oddano novo povpraševanje.",
     preheader: `${lead.customerName} · ${lead.service}${lead.location ? ` · ${lead.location}` : ""}`,
     body: `
 <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Novo povpraševanje</div>
@@ -329,6 +334,7 @@ export function reviewRequestEmail(request: ReviewRequest) {
   const firstName = request.customerName.trim().split(/\s+/)[0];
 
   const html = layout({
+    reason: `To sporočilo ste prejeli, ker je izvajalec ${request.companyName} za vas opravil delo.`,
     preheader: `Kako ste bili zadovoljni z izvajalcem ${request.companyName}?`,
     body: `
 <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:${BRAND};">Hvala</div>
